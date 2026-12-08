@@ -138,7 +138,21 @@ function delTask(i){tasks.splice(i,1); save();}
 function render(){let l=document.getElementById('taskList'); l.innerHTML=''; if(!tasks.length) l.innerHTML='<p style="color:#94a3b8">No tienes tareas.</p>'; tasks.forEach((t,i)=>{let d=document.createElement('div'); d.className='task '+(t.fav?'fav':''); d.innerHTML='<div><b>'+(t.fav?'⭐ ':'')+escapeHtml(t.text)+'</b><br><small style="color:#94a3b8">'+t.date+'</small></div><div><button onclick="toggleFav('+i+')">⭐</button> <button onclick="delTask('+i+')">🗑</button></div>'; l.appendChild(d);});}
 function updateTimer(){let d=endTime-Date.now(); if(d<=0){tasks=tasks.filter(t=>t.fav); save(); endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime); d=endTime-Date.now();} let h=Math.floor(d/3600000), m=Math.floor((d%3600000)/60000), s=Math.floor((d%60000)/1000); document.getElementById('timer').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 setInterval(updateTimer,1000); updateTimer(); render();
-function send(){let i=document.getElementById('input'); let t=i.value.trim(); if(!t) return; let c=document.getElementById('chat'); let u=document.createElement('div'); u.className='msg user'; u.textContent=t; c.appendChild(u); i.value=''; let low=t.toLowerCase(); let r="Te escucho. Si es de código, mándame tu archivo con 📎 o pégalo en el editor 💻 y yo lo reviso."; if(low.includes('hola')) r="Hola, ¿qué app estás haciendo hoy? ¿Qué quieres que revisemos?"; if(low.includes('error')||low.includes('problema')||low.includes('no funciona')) r="Tranquilo, vamos a arreglarlo juntos. 1. Mándame tu archivo con 📎 2. Yo te digo dónde está el error 3. Te enseño cómo arreglarlo. ¿Me mandas el archivo?"; if(low.includes('arreglar')) r="Vamos paso a paso: 1. Revisa que todas las etiquetas que abres las cierres 2. Revisa que las llaves sean iguales 3. Revisa que tus funciones tengan nombre."; if(low.includes('enseña')||low.includes('aprender')||low.includes('programar')) r="Claro, te enseño a programar. 1. HTML = estructura 2. CSS = colores 3. JavaScript = hace que funcione. ¿Con cuál empezamos?"; if(low.includes('donar')) r="Gracias por apoyar 💙 Dale a ⋮ y luego a Donar."; let b=document.createElement('div'); b.className='msg bot'; b.innerHTML='<b>LSBLUE IA</b><br><br>'+r; c.appendChild(b); c.scrollTop=c.scrollHeight;}
+async function send(){
+let i=document.getElementById('input');
+let t=i.value.trim(); if(!t) return;
+let c=document.getElementById('chat');
+let d1=document.createElement('div'); d1.className='msg user'; d1.textContent=t; c.appendChild(d1);
+i.value='';
+try{
+let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+let j=await r.json();
+let d2=document.createElement('div'); d2.className='msg bot'; d2.innerHTML='<b>LSBLUE IA</b><br><br>'+j.reply; c.appendChild(d2);
+}catch(e){
+let d2=document.createElement('div'); d2.className='msg bot'; d2.textContent='Error conectando, intenta de nuevo.'; c.appendChild(d2);
+}
+c.scrollTop=c.scrollHeight;
+}
 document.getElementById('input').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
 document.getElementById('taskInput').addEventListener('keypress',e=>{if(e.key==='Enter')addTask(false)});
 </script>
