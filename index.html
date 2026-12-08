@@ -3,112 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LSBlue IA - Proyectos</title>
+<title>LSBlue IA - Programador</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',Arial;background:#020617;color:#e8ecf5;margin:0}
-header{background:#020617;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0066ff;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
-.logo{font-size:22px;font-weight:900;letter-spacing:3px}.logo span{color:#0066ff}
-.donate-btn{background:linear-gradient(90deg,#0066ff,#00c6ff);color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer;box-shadow:0 0 15px #0066ff}
-.timer-bar{background:#0a1a3a;border:1px solid #0066ff;border-radius:12px;padding:12px;margin:12px auto;max-width:800px;text-align:center}
-.timer-bar b{color:#38bdf8;font-size:18px}
-.task-box{background:#0a1a3a;border:1px solid #0066ff;border-radius:12px;padding:12px;margin:12px auto;max-width:800px}
-.task-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #0066ff;background:#020617;color:white;outline:none;margin-bottom:8px}
-.task-box button{background:#0066ff;color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;margin:3px}
-.task{ background:#020617;border:1px solid #1e293b;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.task.fav{border:2px solid #facc15;background:#1a1500}
-.task small{color:#94a3b8;display:block}
-.task .btns button{background:#1e293b;border:1px solid #0066ff}
-#chat{height:320px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:800px;margin:0 auto}
-.msg{padding:14px 16px;border-radius:12px;max-width:90%;line-height:1.6;font-size:15px;white-space:pre-wrap}
-.user{background:#0066ff;color:white;align-self:flex-end;font-weight:600}
-.bot{background:#0a1a3a;border:1px solid #0066ff;align-self:flex-start}
+header{background:#020617;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:20}
+.left{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 15px #0066ff}
+.logo span{color:#0066ff}
+.dots{font-size:26px;cursor:pointer;padding:0 8px}
+.menu{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:8px;position:absolute;top:65px;right:12px;width:220px;display:none;z-index:30}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:white;padding:13px 12px;cursor:pointer;font-size:15px;border-radius:10px}
+.panel{background:#0a1a3a;border:1px solid #0066ff;border-radius:18px;padding:18px;margin:14px auto;max-width:760px;display:none}
+.panel input, .panel textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #0066ff;background:#020617;color:white;outline:none;margin-bottom:10px;font-family:monospace}
+.panel button{background:#0066ff;color:white;border:none;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:700;margin:3px}
+.task{background:#020617;border:1px solid #1e293b;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
+.task.fav{border:1px solid #facc15}
+#chat{height:calc(100vh - 165px);overflow-y:auto;padding:24px 16px;display:flex;flex-direction:column;gap:22px;max-width:760px;margin:0 auto}
+.msg{padding:18px 20px;border-radius:22px;max-width:88%;line-height:1.7;font-size:15px;white-space:pre-wrap}
+.user{background:#0066ff;color:white;align-self:flex-end;border-bottom-right-radius:6px}
+.bot{background:#111827;border:1px solid #1e293b;align-self:flex-start;border-bottom-left-radius:6px}
 .bot b{color:#38bdf8}
-#box{display:flex;padding:12px;background:#020617;gap:8px;position:fixed;bottom:0;left:0;right:0;border-top:2px solid #0066ff}
-.wrap{max-width:800px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:center}
-input[type=text]{flex:1;padding:14px 16px;border-radius:10px;border:1px solid #0066ff;background:#0a1a3a;color:white;outline:none}
-button.send{padding:14px 18px;border-radius:10px;border:none;background:#0066ff;color:white;font-weight:800;cursor:pointer}
+pre{background:#020617;border:1px solid #0066ff;padding:12px;border-radius:12px;overflow-x:auto;color:#38bdf8;font-size:13px;white-space:pre-wrap;margin-top:10px}
+iframe.preview{width:100%;height:260px;background:white;border-radius:12px;border:2px solid #0066ff;margin-top:10px}
+.console{background:#000;border:1px solid #ef4444;padding:12px;border-radius:12px;margin-top:10px;color:#fca5a5;font-size:13px}
+.console.ok{border-color:#22c55e;color:#86efac}
+.file-card{background:rgba(0,0,0,.25);padding:12px;border-radius:12px;margin-top:10px}
+#box{display:flex;padding:14px;background:#020617;gap:8px;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #1e293b}
+.wrap{max-width:760px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #1e293b;border-radius:30px;padding:6px 6px 6px 14px}
+input[type=text]{flex:1;padding:12px 0;border:none;background:transparent;color:white;outline:none;font-size:16px}
+.attach{background:transparent;border:none;color:#94a3b8;font-size:22px;cursor:pointer}
+.mic{background:#0066ff;color:white;border:none;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:18px}
+button.send{background:#0066ff;color:white;border:none;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px}
 </style>
 </head>
 <body>
-<header><div class="logo">LSBLUE <span>IA</span></div><button class="donate-btn" onclick="alert('Gracias por apoyar LSBlue IA 💙 - Sin fines de lucro')">💙 DONAR</button></header>
+<header>
+<div class="left"><div>←</div><div class="logo"><img src="logo.png" onerror="this.src='https://via.placeholder.com/40/0066ff/ffffff?text=L'"> LSBLUE <span>IA</span></div></div>
+<div class="dots" onclick="toggleMenu()">⋮</div>
+</header>
 
-<div class="timer-bar">
-⏰ <b id="timer">24:00:00</b> para que se borren las tareas normales<br>
-<small>Las ⭐ Favoritas NO se borran. Máximo 3 proyectos favoritos.</small><br>
-<button onclick="resetTimer()" style="background:#0066ff;color:white;border:none;padding:8px 14px;border-radius:8px;margin-top:6px;cursor:pointer">Reiniciar Temporizador (24h)</button>
+<div class="menu" id="menu">
+<button onclick="openPanel('codePanel')">💻 Editor / Probar Código</button>
+<button onclick="openPanel('taskPanel')">📋 Tareas / Proyectos</button>
+<button onclick="openPanel('donatePanel')">💙 Donar</button>
+<button onclick="toggleMenu()">✖ Cerrar</button>
 </div>
 
-<div class="task-box">
-<h3 style="margin:0 0 8px;color:#38bdf8">📋 Mis Tareas / Proyectos</h3>
-<input id="taskInput" placeholder="Escribe tu tarea o proyecto... Ej: Hacer mi página web">
-<div>
-<button onclick="addTask(false)">➕ Guardar Tarea (se borra con el timer)</button>
-<button onclick="addTask(true)" style="background:#facc15;color:black">⭐ Guardar como Favorito (NO se borra)</button>
+<div class="panel" id="codePanel">
+<h3 style="color:#38bdf8;margin:0 0 8px">💻 Editor LSBlue - Prueba tu app aquí</h3>
+<p style="font-size:13px;color:#94a3b8">Pega tu código HTML aquí y dale a Ejecutar. Si tiene error, la IA te dice dónde.</p>
+<textarea id="codeInput" rows="8" placeholder="Pega tu código HTML aquí... Ejemplo: <h1>Hola</h1><button onclick='alert(1)'>Clic</button>"></textarea>
+<button onclick="runCode()">▶ Ejecutar y Revisar</button>
+<button onclick="checkCode()" style="background:#f59e0b">🔍 Buscar Problemas</button>
+<div id="codeResult"></div>
 </div>
+
+<div class="panel" id="taskPanel">
+<b style="color:#38bdf8">⏰ <span id="timer">23:59:59</span> - Las normales se borran, las ⭐ no</b>
+<input id="taskInput" placeholder="Escribe tu tarea o proyecto...">
+<button onclick="addTask(false)">➕ Guardar Tarea</button>
+<button onclick="addTask(true)" style="background:#facc15;color:black">⭐ Favorito</button>
 <div id="taskList"></div>
-<p style="font-size:12px;color:#94a3b8">Cuando el temporizador llegue a 00:00:00, se borran TODAS las tareas normales. Las favoritas se quedan para siempre.</p>
 </div>
 
-<div id="chat"><div class="msg bot"><b>LSBLUE IA</b><br>Hola, soy LSBlue IA. Guarda tus tareas arriba. Si las pones en Favorito no se borran. Si no, se borran cuando se acabe el temporizador. ¿En qué te ayudo?</div></div>
+<div class="panel" id="donatePanel" style="text-align:center">
+<h3 style="color:#38bdf8">💙 Apoya LSBlue IA</h3>
+<p>Sin fines de lucro. Para ayudar a gente que no tiene ayuda.</p>
+<button onclick="alert('Aquí va tu Nequi')">Donar por Nequi</button>
+</div>
 
-<div id="box"><div class="wrap"><input type="text" id="input" placeholder="Escribe..."><button class="send" onclick="send()">ENVIAR</button></div></div>
+<div id="chat"><div class="msg bot"><b>LSBLUE IA - PROGRAMADOR</b><br><br>Hola, soy tu programador personal.<br><br>Mándame tu archivo de código con 📎 o pégalo en el editor 💻.<br><br>Yo lo ejecuto, lo reviso y si tu app tiene un problema te digo:<br>❌ Dónde está el error<br>✅ Cómo arreglarlo<br>📚 Y te enseño por qué pasó.</div></div>
+
+<div id="box"><div class="wrap">
+<button class="attach" onclick="document.getElementById('file').click()">📎</button>
+<input type="file" id="file" accept=".html,.js,.txt,.css,.json,.py" hidden onchange="handleFile()">
+<input type="text" id="input" placeholder="Pregúntale a LSBlue IA... Ej: ¿por qué no funciona mi botón?">
+<button class="mic" onclick="alert('Mantén para grabar audio - en la versión anterior ya está el micrófono')">🎤</button>
+<button class="send" onclick="send()">➤</button>
+</div></div>
+
 <script>
-let tasks = JSON.parse(localStorage.getItem('lsblue_tasks')||'[]');
-let endTime = parseInt(localStorage.getItem('lsblue_end')||'0');
-if(!endTime){ endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime); }
-function save(){ localStorage.setItem('lsblue_tasks', JSON.stringify(tasks)); render(); }
-function addTask(isFav){
-let inp=document.getElementById('taskInput'); let txt=inp.value.trim(); if(!txt) return alert('Escribe una tarea primero');
-if(isFav){
-  let favCount = tasks.filter(t=>t.fav).length;
-  if(favCount >= 3) return alert('Ya tienes 3 favoritos, que es el máximo. Quita uno de favorito para agregar otro. Recuerda: menos de 4.');
+function toggleMenu(){let m=document.getElementById('menu'); m.style.display=m.style.display==='block'?'none':'block';}
+function openPanel(id){toggleMenu(); document.querySelectorAll('.panel').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block';}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function analyzeCode(code){
+let problems=[];
+if(code.includes('<script') && !code.includes('</script>')) problems.push('❌ Te falta cerrar </script>. Sin eso, tu código no va a funcionar.');
+if(code.includes('<div') && !code.includes('</div>')) problems.push('⚠️ Te falta cerrar un </div>. Eso puede dañar el diseño.');
+if(code.includes('onclick') && !code.includes('function')) problems.push('⚠️ Usas onclick pero no tienes una function. Tienes que crear la función para que el botón haga algo.');
+if(code.includes('getElementById') && !code.includes('id=')) problems.push('❌ Usas getElementById pero no tienes ningún id= en tu HTML. Ponle un id a tu elemento.');
+if(code.includes('function') && code.split('{').length !== code.split('}').length) problems.push('❌ Te falta cerrar una llave { o }. Cuenta las llaves, tienen que ser iguales.');
+if(code.trim()==='') problems.push('⚠️ El código está vacío. Pega tu código para revisarlo.');
+if(code.includes('alert(') && !code.includes(')')) problems.push('❌ Te falta cerrar un paréntesis ) en tu alert.');
+return problems;
 }
-tasks.push({text:txt, fav:isFav, date:new Date().toLocaleString()});
-inp.value=''; save();
+function runCode(){
+let code=document.getElementById('codeInput').value;
+let res=document.getElementById('codeResult');
+let problems=analyzeCode(code);
+let html='<b>Preview de tu app:</b><iframe class="preview" sandbox="allow-scripts" srcdoc="'+escapeHtml(code).replace(/"/g,'&quot;')+'"></iframe>';
+if(problems.length===0) html+='<div class="console ok">✅ ¡Tu app se ve bien! No encontré errores graves. Ya la puedes publicar.</div>';
+else html+='<div class="console">🔍 Encontré estos problemas en tu app:<br><br>'+problems.join('<br><br')+'<br><br>Arregla eso y vuelve a darle a Ejecutar.</div>';
+html+='<div style="margin-top:10px">¿Quieres que te enseñe cómo arreglarlo paso a paso? Escríbeme en el chat: <b>¿por qué tiene error mi código?</b></div>';
+res.innerHTML=html;
+let c=document.getElementById('chat');
+c.innerHTML+='<div class="msg user">💻 Probé mi código en el editor</div>';
+c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br><br>'+(problems.length? 'Ya revisé tu app y encontré '+problems.length+' problema(s).<br><br>'+problems.join('<br><br')+'<br><br>Dime cuál quieres que te explique primero y te lo enseño paso a paso.':'¡Felicidades! Tu app está bien, no tiene errores graves. Ya la puedes publicar.')+'</div>';
+c.scrollTop=c.scrollHeight;
 }
-function toggleFav(i){ 
-  if(!tasks[i].fav){
-    let favCount = tasks.filter(t=>t.fav).length;
-    if(favCount >= 3) return alert('Máximo 3 favoritos. Quita uno primero.');
-  }
-  tasks[i].fav = !tasks[i].fav; save();
+function checkCode(){
+let code=document.getElementById('codeInput').value;
+let problems=analyzeCode(code);
+let res=document.getElementById('codeResult');
+if(!problems.length) res.innerHTML='<div class="console ok">✅ Todo bien, no hay errores.</div>';
+else res.innerHTML='<div class="console">🔍 Problemas encontrados:<br><br>'+problems.join('<br><br')+'</div>';
 }
-function delTask(i){ tasks.splice(i,1); save(); }
-function render(){
-let list=document.getElementById('taskList'); list.innerHTML='';
-if(tasks.length===0) list.innerHTML='<p style="color:#94a3b8">No tienes tareas todavía.</p>';
-tasks.forEach((t,i)=>{
-list.innerHTML+='<div class="task '+(t.fav?'fav':'')+'"><div><b>'+(t.fav?'⭐ ': '')+t.text+'</b><small>'+t.date+' - '+(t.fav?'FAVORITO - NO SE BORRA':'Normal - Se borra con el timer')+'</small></div><div class="btns"><button onclick="toggleFav('+i+')">'+(t.fav?'Quitar ⭐':'Hacer ⭐')+'</button><button onclick="delTask('+i+')">🗑 Borrar</button></div></div>';
-});
+
+function handleFile(){
+let f=document.getElementById('file').files[0]; if(!f) return;
+let r=new FileReader();
+r.onload=e=>{
+let content=e.target.result;
+let c=document.getElementById('chat');
+let problems=analyzeCode(content);
+c.innerHTML+='<div class="msg user">📎 Te mandé mi archivo: <b>'+f.name+'</b><pre>'+escapeHtml(content.slice(0,1500))+'</pre></div>';
+let reply='Ya leí tu archivo <b>'+f.name+'</b>. Tiene '+content.split('\n').length+' líneas.<br><br>';
+if(f.name.endsWith('.html')) reply+='<b>Preview de tu app:</b><iframe class="preview" sandbox="allow-scripts" srcdoc="'+escapeHtml(content).replace(/"/g,'&quot;')+'"></iframe><br>';
+if(problems.length===0) reply+='✅ <b>¡Buena noticia!</b> Revisé tu app y no tiene errores graves. Ya la puedes publicar.<br><br>¿Quieres que te enseñe a mejorarla o a agregarle algo?';
+else reply+='🔍 <b>Tu app tiene problemas, te los explico como un programador:</b><br><br>'+problems.join('<br><br')+'<br><br>Dime: <b>¿Cómo lo arreglo?</b> y te enseño paso a paso, como si fuera tu profesor.';
+c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br><br>'+reply+'</div>';
+c.scrollTop=c.scrollHeight;
+document.getElementById('codeInput').value=content;
+document.getElementById('codePanel').style.display='block';
+};
+r.readAsText(f); document.getElementById('file').value='';
 }
-function resetTimer(){ endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime); alert('Temporizador reiniciado a 24 horas'); }
-function updateTimer(){
-let diff = endTime - Date.now();
-if(diff <= 0){
-  // Borrar solo las NO favoritas
-  let antes = tasks.length;
-  tasks = tasks.filter(t=>t.fav);
-  if(antes !== tasks.length){ save(); alert('⏰ Se acabó el tiempo. Se borraron tus tareas normales. Tus '+tasks.length+' favoritas se guardaron.'); }
-  endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime);
-  diff = endTime - Date.now();
-}
-let h=Math.floor(diff/3600000); let m=Math.floor((diff%3600000)/60000); let s=Math.floor((diff%60000)/1000);
-document.getElementById('timer').textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
+
+let tasks=JSON.parse(localStorage.getItem('lsblue_tasks')||'[]');
+let endTime=parseInt(localStorage.getItem('lsblue_end')||'0'); if(!endTime){endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime);}
+function save(){localStorage.setItem('lsblue_tasks',JSON.stringify(tasks)); render();}
+function addTask(isFav){let inp=document.getElementById('taskInput'); let txt=inp.value.trim(); if(!txt) return alert('Escribe una tarea'); if(isFav && tasks.filter(t=>t.fav).length>=3) return alert('Máximo 3 favoritos'); tasks.push({text:txt,fav:isFav,date:new Date().toLocaleString()}); inp.value=''; save();}
+function toggleFav(i){if(!tasks[i].fav && tasks.filter(t=>t.fav).length>=3) return alert('Máximo 3 favoritos'); tasks[i].fav=!tasks[i].fav; save();}
+function delTask(i){tasks.splice(i,1); save();}
+function render(){let l=document.getElementById('taskList'); l.innerHTML=''; if(!tasks.length) l.innerHTML='<p style="color:#94a3b8">No tienes tareas.</p>'; tasks.forEach((t,i)=>{l.innerHTML+='<div class="task '+(t.fav?'fav':'')+'"><div><b>'+(t.fav?'⭐ ':'')+t.text+'</b><br><small style="color:#94a3b8">'+t.date+'</small></div><div><button onclick="toggleFav('+i+')">⭐</button> <button onclick="delTask('+i+')">🗑</button></div></div>';});}
+function updateTimer(){let d=endTime-Date.now(); if(d<=0){tasks=tasks.filter(t=>t.fav); save(); endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime); d=endTime-Date.now();} let h=Math.floor(d/3600000), m=Math.floor((d%3600000)/60000), s=Math.floor((d%60000)/1000); document.getElementById('timer').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 setInterval(updateTimer,1000); updateTimer(); render();
-function send(){
-let i=document.getElementById('input');let t=i.value.trim(); if(!t) return;
-let c=document.getElementById('chat'); c.innerHTML+='<div class="msg user">'+t+'</div>'; i.value='';
-let low=t.toLowerCase(); let r="Te escucho. Si es una tarea, escríbela arriba y guárdala. Si la pones en ⭐ Favorito no se borra.";
-if(low.includes('favorito')) r="Los favoritos son máximo 3. Esos NO se borran cuando se acabe el temporizador. Los demás sí se borran.";
-if(low.includes('temporizador')||low.includes('timer')||low.includes('borra')) r="El temporizador es de 24 horas. Cuando llega a 00:00:00 se borran las tareas normales, pero tus 3 favoritas se quedan.";
-if(low.includes('hola')) r="Hola, ¿qué tarea o proyecto quieres guardar hoy?";
-if(low.includes('donar')) r="Gracias por querer donar 💙 Dale al botón DONAR de arriba. Es sin fines de lucro.";
-c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br>'+r+'</div>'; c.scrollTop=c.scrollHeight;
-}
+
+function send(){let i=document.getElementById('input'); let t=i.value.trim(); if(!t) return; let c=document.getElementById('chat'); c.innerHTML+='<div class="msg user">'+t+'</div>'; i.value=''; let low=t.toLowerCase(); let r="Te escucho.<br><br>Si es de código, mándame tu archivo con 📎 o pégalo en el editor 💻 y yo lo reviso."; if(low.includes('hola')) r="Hola, ¿qué app estás haciendo hoy?<br><br>¿Qué quieres que revisemos?"; if(low.includes('error')||low.includes('problema')||low.includes('no funciona')||low.includes('falla')) r="Tranquilo, vamos a arreglarlo juntos.<br><br>1. Mándame tu archivo con 📎<br>2. Yo te digo dónde está el error<br>3. Te enseño cómo arreglarlo paso a paso<br><br>¿Me mandas el archivo?"; if(low.includes('como lo arreglo')||low.includes('arreglar')) r="Vamos paso a paso:<br><br>1. Revisa que todas las etiquetas que abres las cierres: <div> con </div>, <script> con </script><br>2. Revisa que las llaves { } sean iguales<br>3. Revisa que tus funciones tengan nombre<br><br>Si me mandas tu código, te digo exactamente qué línea está mal."; if(low.includes('enseña')||low.includes('aprender')||low.includes('programar')) r="Claro, te enseño a programar como un profesor.<br><br>Empezamos desde cero:<br>1. HTML = la estructura, lo que se ve<br>2. CSS = los colores y el diseño<br>3. JavaScript = lo que hace que funcione<br><br>¿Con cuál empezamos?"; if(low.includes('donar')) r="Gracias por apoyar 💙 Dale a ⋮ y luego a Donar."; c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br><br>'+r+'</div>'; c.scrollTop=c.scrollHeight;}
 document.getElementById('input').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
 document.getElementById('taskInput').addEventListener('keypress',e=>{if(e.key==='Enter')addTask(false)});
 </script>
 </body>
-  </html>
+</html>
