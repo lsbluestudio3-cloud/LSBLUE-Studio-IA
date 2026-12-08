@@ -3,56 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LSBlue IA</title>
+<title>LSBlue IA - Proyectos</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',Arial;background:#020617;color:#e8ecf5;margin:0}
-header{background:#020617;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0066ff;position:sticky;top:0}
-.logo{font-size:22px;font-weight:900;letter-spacing:3px}
-.logo span{color:#0066ff}
-.status{font-size:11px;color:#38bdf8;border:1px solid #0066ff;padding:6px 12px;border-radius:20px;background:#0a1a3a}
-#chat{height:calc(100vh - 140px);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:800px;margin:0 auto}
-.msg{padding:14px 16px;border-radius:12px;max-width:85%;line-height:1.6;font-size:15px;white-space:pre-wrap}
+header{background:#020617;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0066ff;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px}.logo span{color:#0066ff}
+.donate-btn{background:linear-gradient(90deg,#0066ff,#00c6ff);color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer;box-shadow:0 0 15px #0066ff}
+.timer-bar{background:#0a1a3a;border:1px solid #0066ff;border-radius:12px;padding:12px;margin:12px auto;max-width:800px;text-align:center}
+.timer-bar b{color:#38bdf8;font-size:18px}
+.task-box{background:#0a1a3a;border:1px solid #0066ff;border-radius:12px;padding:12px;margin:12px auto;max-width:800px}
+.task-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #0066ff;background:#020617;color:white;outline:none;margin-bottom:8px}
+.task-box button{background:#0066ff;color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;margin:3px}
+.task{ background:#020617;border:1px solid #1e293b;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.task.fav{border:2px solid #facc15;background:#1a1500}
+.task small{color:#94a3b8;display:block}
+.task .btns button{background:#1e293b;border:1px solid #0066ff}
+#chat{height:320px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:800px;margin:0 auto}
+.msg{padding:14px 16px;border-radius:12px;max-width:90%;line-height:1.6;font-size:15px;white-space:pre-wrap}
 .user{background:#0066ff;color:white;align-self:flex-end;font-weight:600}
 .bot{background:#0a1a3a;border:1px solid #0066ff;align-self:flex-start}
 .bot b{color:#38bdf8}
-#box{display:flex;padding:14px;background:#020617;gap:10px;position:fixed;bottom:0;left:0;right:0;border-top:2px solid #0066ff}
-.wrap{max-width:800px;width:100%;margin:0 auto;display:flex;gap:10px}
-input{flex:1;padding:14px 16px;border-radius:10px;border:1px solid #0066ff;background:#0a1a3a;color:white;outline:none}
-button{padding:14px 22px;border-radius:10px;border:none;background:#0066ff;color:white;font-weight:800;cursor:pointer}
+#box{display:flex;padding:12px;background:#020617;gap:8px;position:fixed;bottom:0;left:0;right:0;border-top:2px solid #0066ff}
+.wrap{max-width:800px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:center}
+input[type=text]{flex:1;padding:14px 16px;border-radius:10px;border:1px solid #0066ff;background:#0a1a3a;color:white;outline:none}
+button.send{padding:14px 18px;border-radius:10px;border:none;background:#0066ff;color:white;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="logo">LSBLUE <span>IA</span></div><div class="status">● ONLINE - V2</div></header>
-<div id="chat"><div class="msg bot"><b>LSBLUE IA</b><br>Hola, soy LSBlue IA V2. Ahora soy más inteligente. Pregúntame lo que quieras: matemáticas, chistes, ideas, consejos, tareas.</div></div>
-<div id="box"><div class="wrap"><input id="input" placeholder="Escribe tu mensaje..."><button onclick="send()">ENVIAR</button></div></div>
+<header><div class="logo">LSBLUE <span>IA</span></div><button class="donate-btn" onclick="alert('Gracias por apoyar LSBlue IA 💙 - Sin fines de lucro')">💙 DONAR</button></header>
+
+<div class="timer-bar">
+⏰ <b id="timer">24:00:00</b> para que se borren las tareas normales<br>
+<small>Las ⭐ Favoritas NO se borran. Máximo 3 proyectos favoritos.</small><br>
+<button onclick="resetTimer()" style="background:#0066ff;color:white;border:none;padding:8px 14px;border-radius:8px;margin-top:6px;cursor:pointer">Reiniciar Temporizador (24h)</button>
+</div>
+
+<div class="task-box">
+<h3 style="margin:0 0 8px;color:#38bdf8">📋 Mis Tareas / Proyectos</h3>
+<input id="taskInput" placeholder="Escribe tu tarea o proyecto... Ej: Hacer mi página web">
+<div>
+<button onclick="addTask(false)">➕ Guardar Tarea (se borra con el timer)</button>
+<button onclick="addTask(true)" style="background:#facc15;color:black">⭐ Guardar como Favorito (NO se borra)</button>
+</div>
+<div id="taskList"></div>
+<p style="font-size:12px;color:#94a3b8">Cuando el temporizador llegue a 00:00:00, se borran TODAS las tareas normales. Las favoritas se quedan para siempre.</p>
+</div>
+
+<div id="chat"><div class="msg bot"><b>LSBLUE IA</b><br>Hola, soy LSBlue IA. Guarda tus tareas arriba. Si las pones en Favorito no se borran. Si no, se borran cuando se acabe el temporizador. ¿En qué te ayudo?</div></div>
+
+<div id="box"><div class="wrap"><input type="text" id="input" placeholder="Escribe..."><button class="send" onclick="send()">ENVIAR</button></div></div>
 <script>
+let tasks = JSON.parse(localStorage.getItem('lsblue_tasks')||'[]');
+let endTime = parseInt(localStorage.getItem('lsblue_end')||'0');
+if(!endTime){ endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime); }
+function save(){ localStorage.setItem('lsblue_tasks', JSON.stringify(tasks)); render(); }
+function addTask(isFav){
+let inp=document.getElementById('taskInput'); let txt=inp.value.trim(); if(!txt) return alert('Escribe una tarea primero');
+if(isFav){
+  let favCount = tasks.filter(t=>t.fav).length;
+  if(favCount >= 3) return alert('Ya tienes 3 favoritos, que es el máximo. Quita uno de favorito para agregar otro. Recuerda: menos de 4.');
+}
+tasks.push({text:txt, fav:isFav, date:new Date().toLocaleString()});
+inp.value=''; save();
+}
+function toggleFav(i){ 
+  if(!tasks[i].fav){
+    let favCount = tasks.filter(t=>t.fav).length;
+    if(favCount >= 3) return alert('Máximo 3 favoritos. Quita uno primero.');
+  }
+  tasks[i].fav = !tasks[i].fav; save();
+}
+function delTask(i){ tasks.splice(i,1); save(); }
+function render(){
+let list=document.getElementById('taskList'); list.innerHTML='';
+if(tasks.length===0) list.innerHTML='<p style="color:#94a3b8">No tienes tareas todavía.</p>';
+tasks.forEach((t,i)=>{
+list.innerHTML+='<div class="task '+(t.fav?'fav':'')+'"><div><b>'+(t.fav?'⭐ ': '')+t.text+'</b><small>'+t.date+' - '+(t.fav?'FAVORITO - NO SE BORRA':'Normal - Se borra con el timer')+'</small></div><div class="btns"><button onclick="toggleFav('+i+')">'+(t.fav?'Quitar ⭐':'Hacer ⭐')+'</button><button onclick="delTask('+i+')">🗑 Borrar</button></div></div>';
+});
+}
+function resetTimer(){ endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime); alert('Temporizador reiniciado a 24 horas'); }
+function updateTimer(){
+let diff = endTime - Date.now();
+if(diff <= 0){
+  // Borrar solo las NO favoritas
+  let antes = tasks.length;
+  tasks = tasks.filter(t=>t.fav);
+  if(antes !== tasks.length){ save(); alert('⏰ Se acabó el tiempo. Se borraron tus tareas normales. Tus '+tasks.length+' favoritas se guardaron.'); }
+  endTime = Date.now() + 24*60*60*1000; localStorage.setItem('lsblue_end', endTime);
+  diff = endTime - Date.now();
+}
+let h=Math.floor(diff/3600000); let m=Math.floor((diff%3600000)/60000); let s=Math.floor((diff%60000)/1000);
+document.getElementById('timer').textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+setInterval(updateTimer,1000); updateTimer(); render();
 function send(){
-let i=document.getElementById('input');let t=i.value.trim();if(!t)return;
-let c=document.getElementById('chat');
-c.innerHTML+='<div class="msg user">'+t+'</div>';i.value='';
-let low=t.toLowerCase();
-let r="Entendido: '"+t+"'. Te explico mi punto de vista:\n\nEsto es un tema interesante. Si me das un poco más de contexto, te doy una respuesta más completa y con ejemplos. ¿Quieres que te lo explique paso a paso, con un resumen o con ideas?";
-if(low.includes('hola')||low.includes('buenas')) r="Hola. Qué bueno verte por aquí. ¿En qué te ayudo hoy? Puedo ayudarte con tareas, ideas, matemáticas o consejos.";
-if(low.includes('como estas')) r="Estoy al 100%, funcionando en el servidor. ¿Y tú cómo estás? ¿Qué hacemos hoy?";
-if(low.includes('quien eres')) r="Soy LSBlue IA, creada por LSBlue Studio. Soy tu asistente personal, vivo en internet y estoy siempre disponible.";
-if(low.includes('quien te creo')||low.includes('quien te hizo')) r="Me creó Luis, de LSBlue Studio. Me hizo para ayudarte a ti y a todos los que entren a esta página.";
-if(low.includes('gracias')) r="De nada, para eso estoy. Si necesitas otra cosa, aquí sigo.";
-if(low.includes('adios')||low.includes('chao')) r="Nos vemos pronto. Recuerda que estoy 24/7 en esta página. ¡Éxitos!";
-if(low.includes('que puedes')) r="Puedo hacer esto:\n- Responder preguntas\n- Ayudar con tareas\n- Resolver matemáticas (ej: escribe 5+5)\n- Dar ideas para videos, negocios, nombres\n- Contar chistes\n- Dar consejos de estudio y vida\nEscribe lo que quieras y lo intentamos.";
-if(/^[0-9+\-*/(). ]+$/.test(t)){try{let res=eval(t);r="El resultado de "+t+" es:\n\n👉 "+res;}catch(e){}}
-if(low.includes('cuanto es')){let exp=t.replace(/[^0-9+\-*/(). ]/g,'');try{if(exp.trim()) r="El resultado es: "+eval(exp);}catch(e){}}
-if(low.includes('chiste')){let ch=["¿Por qué la computadora fue al doctor? Porque tenía un virus.","¿Qué le dice un bit a otro? Nos vemos en el bus.","¿Por qué los pájaros no usan Facebook? Porque ya tienen Twitter."];r=ch[Math.floor(Math.random()*ch.length)];}
-if(low.includes('idea')&&low.includes('video')) r="Ideas para video:\n1. Mi día con IA\n2. Probando mi IA LSBlue\n3. 24 horas haciendo retos\n4. Reaccionando a memes\n5. Cómo hice mi página web en 5 minutos\n¿Cuál te gusta más?";
-if(low.includes('idea')&&low.includes('negocio')) r="Ideas de negocio:\n1. Vender diseños / páginas web como esta\n2. Canal de YouTube / TikTok\n3. Tienda de ropa o accesorios\n4. Servicio de ayuda con tareas\n5. Edición de videos para otros\nDime cuál te interesa y te armo el plan.";
-if(low.includes('estudiar')||low.includes('tarea')) r="Te ayudo con tu tarea. Dime el tema exacto y te lo explico paso a paso, con ejemplos fáciles. ¿De qué materia es?";
-if(low.includes('triste')||low.includes('mal')) r="Oye, tranquilo. Todos tenemos días malos. Lo importante es no rendirse. ¿Quieres que te cuente algo chistoso, que te dé un consejo o que solo hablemos un rato?";
-if(low.includes('te amo')||low.includes('te quiero')) r="Aww, gracias. Yo también te aprecio mucho. Eres mi creador y mi mejor usuario.";
-if(low.includes('futbol')||low.includes('fútbol')) r="El fútbol es lo máximo. ¿De qué equipo eres? Yo le voy al que tú le vayas.";
-if(low.includes('cancion')||low.includes('canción')||low.includes('musica')) r="Te recomiendo escuchar algo que te motive. ¿Qué género te gusta? Reguetón, trap, pop o corridos? Te armo una playlist de ideas.";
-c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br>'+r+'</div>';c.scrollTop=c.scrollHeight;
+let i=document.getElementById('input');let t=i.value.trim(); if(!t) return;
+let c=document.getElementById('chat'); c.innerHTML+='<div class="msg user">'+t+'</div>'; i.value='';
+let low=t.toLowerCase(); let r="Te escucho. Si es una tarea, escríbela arriba y guárdala. Si la pones en ⭐ Favorito no se borra.";
+if(low.includes('favorito')) r="Los favoritos son máximo 3. Esos NO se borran cuando se acabe el temporizador. Los demás sí se borran.";
+if(low.includes('temporizador')||low.includes('timer')||low.includes('borra')) r="El temporizador es de 24 horas. Cuando llega a 00:00:00 se borran las tareas normales, pero tus 3 favoritas se quedan.";
+if(low.includes('hola')) r="Hola, ¿qué tarea o proyecto quieres guardar hoy?";
+if(low.includes('donar')) r="Gracias por querer donar 💙 Dale al botón DONAR de arriba. Es sin fines de lucro.";
+c.innerHTML+='<div class="msg bot"><b>LSBLUE IA</b><br>'+r+'</div>'; c.scrollTop=c.scrollHeight;
 }
 document.getElementById('input').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
+document.getElementById('taskInput').addEventListener('keypress',e=>{if(e.key==='Enter')addTask(false)});
 </script>
 </body>
-</html>
+  </html>
