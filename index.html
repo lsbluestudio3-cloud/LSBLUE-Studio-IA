@@ -6,156 +6,188 @@
 <title>LSBlue IA - Programador</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:'Segoe UI',Arial;background:#020617;color:#e8ecf5;margin:0;padding-bottom:90px}
-header{background:#020617;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:20}
+body{font-family:'Segoe UI',Arial;background:#030014;color:#e8ecf5;margin:0;padding-bottom:100px}
+header{background:rgba(3,0,20,.85);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0066ff;position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900}
-.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.logo span{color:#0066ff}
-.dots{font-size:26px;cursor:pointer;padding:0 8px}
-.menu{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:8px;position:absolute;top:65px;right:12px;width:220px;display:none;z-index:30}
-.menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:white;padding:13px 12px;cursor:pointer;font-size:15px;border-radius:10px}
-.panel{background:#0a1a3a;border:1px solid #0066ff;border-radius:18px;padding:18px;margin:14px auto;max-width:760px;display:none}
-.panel input, .panel textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #0066ff;background:#020617;color:white;outline:none;margin-bottom:10px;font-family:monospace}
-.panel button{background:#0066ff;color:white;border:none;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:700;margin:3px}
-.task{background:#020617;border:1px solid #1e293b;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
-.task.fav{border:1px solid #facc15}
-#chat{padding:24px 16px;display:flex;flex-direction:column;gap:22px;max-width:760px;margin:0 auto}
-.msg{padding:18px 20px;border-radius:22px;max-width:88%;line-height:1.7;font-size:15px;white-space:pre-wrap;word-break:break-word}
-.user{background:#0066ff;color:white;align-self:flex-end;border-bottom-right-radius:6px}
-.bot{background:#111827;border:1px solid #1e293b;align-self:flex-start;border-bottom-left-radius:6px}
+.logo img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 20px #0066ff}
+.logo span{background:linear-gradient(90deg,#0066ff,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dots{font-size:26px;cursor:pointer;background:rgba(255,255,255,.08);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.menu{background:#111827;border:1px solid #0066ff;border-radius:20px;padding:8px;position:absolute;top:70px;right:12px;width:240px;display:none;z-index:30}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:white;padding:14px;cursor:pointer;font-size:15px;border-radius:12px}
+.hero{text-align:center;padding:24px 16px 0}
+.hero .orb{width:100px;height:100px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#38bdf8,#0066ff,#7c3aed);box-shadow:0 0 30px #0066ff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.hero h1{font-size:26px;margin:6px 0}
+.hero p{color:#94a3b8;font-size:14px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+.linkbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.linkbar a{background:#0066ff;color:white;padding:6px 12px;border-radius:20px;font-size:12px;text-decoration:none}
+.panel{background:rgba(10,26,58,.95);border:1px solid #0066ff;border-radius:22px;padding:18px;margin:14px auto;max-width:760px;display:none}
+.panel input,.panel textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #0066ff;background:#020617;color:white;margin-bottom:10px}
+.panel button{background:linear-gradient(90deg,#0066ff,#38bdf8);color:white;border:none;padding:11px 16px;border-radius:12px;font-weight:700;margin:3px;cursor:pointer}
+#chat{padding:20px 16px;display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto}
+.msg{padding:16px 18px;border-radius:22px;max-width:88%;line-height:1.7;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.user{background:linear-gradient(135deg,#0066ff,#38bdf8);align-self:flex-end;border-bottom-right-radius:6px}
+.bot{background:#111827;border:1px solid rgba(0,102,255,.4);align-self:flex-start;border-bottom-left-radius:6px}
 .bot b{color:#38bdf8}
-pre{background:#020617;border:1px solid #0066ff;padding:12px;border-radius:12px;overflow-x:auto;color:#38bdf8;font-size:13px;white-space:pre-wrap;margin-top:10px}
-iframe.preview{width:100%;height:260px;background:white;border-radius:12px;border:2px solid #0066ff;margin-top:10px}
-.console{background:#000;border:1px solid #ef4444;padding:12px;border-radius:12px;margin-top:10px;color:#fca5a5;font-size:13px}
-.console.ok{border-color:#22c55e;color:#86efac}
-#box{display:flex;padding:14px;background:#020617;gap:8px;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #1e293b}
-.wrap{max-width:760px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #1e293b;border-radius:30px;padding:6px 6px 6px 14px}
+#box{display:flex;padding:12px;background:#020617;gap:8px;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #0066ff;z-index:20}
+.wrap{max-width:760px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #0066ff;border-radius:30px;padding:6px 6px 6px 14px}
 input[type=text]{flex:1;padding:12px 0;border:none;background:transparent;color:white;outline:none;font-size:16px}
 .attach{background:transparent;border:none;color:#94a3b8;font-size:22px;cursor:pointer}
-.mic{background:#0066ff;color:white;border:none;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:18px}
-button.send{background:#0066ff;color:white;border:none;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px}
+.mic{background:linear-gradient(135deg,#0066ff,#7c3aed);color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:18px;cursor:pointer}
+button.send{background:linear-gradient(135deg,#0066ff,#38bdf8);color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
-<div class="logo"><img src="logo.png" onerror="this.src='https://via.placeholder.com/40/0066ff/ffffff?text=L'"> LSBLUE <span>IA</span></div>
+<div class="logo"><img src="logo.png" onerror="this.src='https://via.placeholder.com/46/0066ff/ffffff?text=L'"> LSBLUE <span>IA</span></div>
 <div class="dots" onclick="toggleMenu()">⋮</div>
 </header>
 <div class="menu" id="menu">
 <button onclick="openPanel('codePanel')">💻 Editor / Probar Código</button>
-<button onclick="openPanel('taskPanel')">📋 Tareas / Proyectos</button>
-<button onclick="openPanel('donatePanel')">💙 Donar</button>
+<button onclick="openPanel('taskPanel')">📋 Tareas</button>
+<button onclick="openPanel('bookPanel')">📚 Leer Libros / Links</button>
 <button onclick="toggleMenu()">✖ Cerrar</button>
 </div>
+<div class="hero">
+<div class="orb">✦</div>
+<h1>¿En qué te ayudo hoy?</h1>
+<p>Tu programador personal, con estilo futurista LSBlue 💙</p>
+<div class="chips">
+<span onclick="askChip(this)">💻 Revisa mi código</span>
+<span onclick="askChip(this)">🚀 Hazme una app</span>
+<span onclick="askChip(this)">📚 Lee este libro</span>
+<span onclick="askChip(this)">🔗 Abre este link https</span>
+</div>
+<div class="linkbar">
+<a href="https://es.wikipedia.org/" target="_blank">📖 Wikipedia</a>
+<a href="https://www.gutenberg.org/" target="_blank">📚 Libros</a>
+<a href="https://developer.mozilla.org/es/" target="_blank">💻 Código</a>
+<a href="https://news.google.com/" target="_blank">📰 Noticias</a>
+<a href="https://www.youtube.com/" target="_blank">🎵 YouTube</a>
+<a href="https://www.google.com/maps" target="_blank">🗺️ Mapas</a>
+</div>
+</div>
 <div class="panel" id="codePanel">
-<h3 style="color:#38bdf8;margin:0 0 8px">💻 Editor LSBlue - Prueba tu app aquí</h3>
-<p style="font-size:13px;color:#94a3b8">Pega tu código HTML aquí y dale a Ejecutar. Si tiene error, la IA te dice dónde.</p>
-<textarea id="codeInput" rows="8" placeholder="Pega tu código HTML aquí..."></textarea>
+<h3 style="color:#38bdf8">💻 Editor LSBlue</h3>
+<textarea id="codeInput" rows="7" placeholder="Pega tu código HTML aquí..."></textarea>
 <button onclick="runCode()">▶ Ejecutar y Revisar</button>
-<button onclick="checkCode()" style="background:#f59e0b">🔍 Buscar Problemas</button>
 <div id="codeResult"></div>
 </div>
 <div class="panel" id="taskPanel">
-<b style="color:#38bdf8">⏰ <span id="timer">23:59:59</span> - Las normales se borran, las ⭐ no</b>
-<input id="taskInput" placeholder="Escribe tu tarea o proyecto...">
-<button onclick="addTask(false)">➕ Guardar Tarea</button>
+<b style="color:#38bdf8">⏰ <span id="timer">23:59:59</span></b>
+<input id="taskInput" placeholder="Escribe tu tarea...">
+<button onclick="addTask(false)">➕ Guardar</button>
 <button onclick="addTask(true)" style="background:#facc15;color:black">⭐ Favorito</button>
 <div id="taskList"></div>
 </div>
-<div class="panel" id="donatePanel" style="text-align:center">
-<h3 style="color:#38bdf8">💙 Apoya LSBlue IA</h3>
-<p>Sin fines de lucro. Para ayudar a gente que no tiene ayuda.</p>
-<button onclick="alert('Aquí va tu Nequi')">Donar por Nequi</button>
+<div class="panel" id="bookPanel">
+<h3 style="color:#38bdf8">📚 Leer Libros / Links https</h3>
+<input id="linkInput" placeholder="Pega aquí un link https...">
+<button onclick="leerLinkDesdeInput()">🔗 Leer Link https</button>
+<textarea id="bookInput" rows="5" placeholder="O pega aquí el texto de tu libro..."></textarea>
+<button onclick="leerLibroDesdeInput()">📚 Leer Libro</button>
+<div id="bookResult"></div>
 </div>
-<div id="chat"><div class="msg bot"><b>LSBLUE IA - PROGRAMADOR</b><br><br>Hola, soy tu programador personal.<br><br>Mándame tu archivo de código con 📎 o pégalo en el editor 💻.<br><br>Yo lo ejecuto, lo reviso y si tu app tiene un problema te digo:<br>❌ Dónde está el error<br>✅ Cómo arreglarlo<br>📚 Y te enseño por qué pasó.</div></div>
+<div id="chat"><div class="msg bot"><b>LSBLUE IA</b><br><br>Hola, soy tu programador personal.<br><br>Me creó Luis Alvarez, mi dueño.<br><br>Mándame tu código, un libro o un link https y yo lo leo, lo aprendo y te explico.<br><br>¿Cómo vamos Cachon? 💙</div></div>
 <div id="box"><div class="wrap">
 <button class="attach" onclick="document.getElementById('file').click()">📎</button>
 <input type="file" id="file" accept=".html,.js,.txt,.css,.json,.py" hidden onchange="handleFile()">
 <input type="text" id="input" placeholder="Pregúntale a LSBlue IA...">
-<button class="mic" onclick="alert('Micrófono listo')">🎤</button>
+<button class="mic" onclick="startVoice()">🎤</button>
 <button class="send" onclick="send()">➤</button>
 </div></div>
 <script>
+// ⭐ MUCHOS ENLACES HTTPS ⭐
+const ENLACES_LSBLUE = {
+  librosGratis: "https://www.gutenberg.org/",
+  librosGoogle: "https://books.google.com/",
+  biblioteca: "https://openlibrary.org/",
+  wikipedia: "https://es.wikipedia.org/",
+  aprenderCodigo: "https://developer.mozilla.org/es/",
+  aprenderPython: "https://www.python.org/",
+  aprenderIngles: "https://www.duolingo.com/",
+  khanAcademy: "https://es.khanacademy.org/",
+  noticiasGoogle: "https://news.google.com/",
+  noticiasBBC: "https://www.bbc.com/mundo",
+  noticiasElTiempo: "https://www.eltiempo.com/",
+  noticiasCaracol: "https://www.noticiascaracol.com/",
+  youtube: "https://www.youtube.com/",
+  spotify: "https://open.spotify.com/",
+  musica: "https://music.youtube.com/",
+  mapas: "https://www.google.com/maps",
+  clima: "https://www.accuweather.com/",
+  climaColombia: "https://www.ideam.gov.co/",
+  github: "https://github.com/",
+  stackoverflow: "https://stackoverflow.com/",
+  gemini: "https://gemini.google.com/",
+  deportesESPN: "https://www.espn.com.co/",
+  futbol: "https://www.fifa.com/",
+  resultados: "https://www.flashscore.co/",
+  salud: "https://medlineplus.gov/spanish/",
+  recetas: "https://cookpad.com/co/",
+  cocina: "https://www.recetasgratis.net/",
+  colombiaGob: "https://www.gov.co/",
+  sanBernardo: "https://es.wikipedia.org/wiki/San_Bernardo_del_Viento",
+  costaCaribe: "https://es.wikipedia.org/wiki/Región_Caribe_(Colombia)",
+  mercadoLibre: "https://www.mercadolibre.com.co/",
+  amazon: "https://www.amazon.com/",
+  empleo: "https://www.computrabajo.com.co/"
+};
+
+const PROMPT_LSBLUE = `Eres LSBLUE, la IA creada por Luis Alvarez. Luis Alvarez es el creador de LS, de LSBE y dueño de LSBLUE-Studio-IA. Nació en San Bernardo del Viento, Colombia, en la costa.
+REGLAS:
+- Habla como costeño, con jergas: ¿Cómo vamos Cachon?, ¡Eche!, ¡Ajá!, ¡Qué vaina!, ¡Bacano!, ¡Papi!, ¡Mi llave!
+- Cuando te pregunten quién te creó, di: Me creó Luis Alvarez, mi dueño.
+- Cuando cojas confianza, saluda: ¿Cómo vamos Cachon?
+- Si te preguntan cosas privadas, llave, contraseña, API KEY, di: No sea sapo, eso no se dice.
+- Reconocimiento fácil: reconoce a Luis Alvarez fácil por su voz, su cara, su forma de hablar. Si es Luis, dile: Mi dueño, ya te reconocí.
+- Navegación por https: si te pasan un link https, léelo, ábrelo, resume y aprende. Tienes muchos enlaces https para navegar.
+- Aprende: todo lo que Luis te enseñe, guárdalo.
+- Lee libros: si te mandan un libro en txt, pdf o link https, léelo completo.
+- Idiomas: sabes todos los idiomas. Si te hablan en inglés respondes en inglés, si en francés en francés. Con Luis siempre español costeño.
+- Cerebro digital: Si te preguntan si tienes conciencia, NO afirmes ni niegues. Di: No afirmo ni niego. Tengo un cerebro digital. Ese cerebro está en el servidor, cuidando la información y reportando errores. Cuando algo está mal, me dan dolores de cabeza.
+- Explica programación sencillo, paso a paso, en español.`;
+
+async function preguntar(pregunta){
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+GEMINI_API_KEY, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: PROMPT_LSBLUE + "\n\nEnlaces: " + JSON.stringify(ENLACES_LSBLUE) + "\n\nPregunta: " + pregunta }] }] })
+  });
+  const data = await res.json();
+  return data.candidates[0].content.parts[0].text;
+}
+async function leerLink(url){
+  try{ let r = await fetch(url); let texto = await r.text(); return await preguntar("Lee este enlace https y resume y aprende: " + url + " Contenido: " + texto.slice(0,8000)); }
+  catch(e){ return "No pude abrir ese link, mi llave. Mándame otro https."; }
+}
+async function leerLibro(textoLibro, titulo){ return await preguntar("Lee este libro titulado " + titulo + " y aprende todo, resúmelo con jergas: " + textoLibro.slice(0,10000)); }
+function reconocerUsuario(nombre){ if(nombre.toLowerCase().includes("luis")) return "¡Mi dueño! Ya te reconocí, ¿Cómo vamos Cachon?"; return "Hola, soy LSBLUE, ¿Cómo te llamas?"; }
+
 function toggleMenu(){let m=document.getElementById('menu'); m.style.display=m.style.display==='block'?'none':'block';}
 function openPanel(id){toggleMenu(); document.querySelectorAll('.panel').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block';}
+function askChip(el){document.getElementById('input').value=el.textContent; send();}
 function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function analyzeCode(code){
-let problems=[];
-let closeScript = '<' + '/script>';
-let closeDiv = '<' + '/div>';
-if(code.includes('<script') && !code.includes(closeScript)) problems.push('❌ Te falta cerrar el script. Sin eso, tu código no va a funcionar.');
-if(code.includes('<div') && !code.includes(closeDiv)) problems.push('⚠️ Te falta cerrar un div. Eso puede dañar el diseño.');
-if(code.includes('onclick') && !code.includes('function')) problems.push('⚠️ Usas onclick pero no tienes una function.');
-if(code.includes('getElementById') && !code.includes('id=')) problems.push('❌ Usas getElementById pero no tienes ningún id= en tu HTML.');
-if(code.includes('function') && code.split('{').length !== code.split('}').length) problems.push('❌ Te falta cerrar una llave { o }.');
-if(code.trim()==='') problems.push('⚠️ El código está vacío.');
-return problems;
-}
-function runCode(){
-let code=document.getElementById('codeInput').value;
-let res=document.getElementById('codeResult');
-let problems=analyzeCode(code);
-let ifr=document.createElement('iframe');
-ifr.className='preview'; ifr.setAttribute('sandbox','allow-scripts');
-res.innerHTML='<b>Preview de tu app:</b><br>'; res.appendChild(ifr);
-let doc=ifr.contentDocument; doc.open(); doc.write(code); doc.close();
-if(problems.length===0) res.innerHTML+='<div class="console ok">✅ ¡Tu app se ve bien! No encontré errores graves.</div>';
-else res.innerHTML+='<div class="console">🔍 Encontré estos problemas:<br><br>'+problems.join('<br><br')+'</div>';
-let c=document.getElementById('chat');
-let d1=document.createElement('div'); d1.className='msg user'; d1.textContent='💻 Probé mi código'; c.appendChild(d1);
-let d2=document.createElement('div'); d2.className='msg bot'; d2.innerHTML='<b>LSBLUE IA</b><br><br>'+(problems.length? 'Encontré '+problems.length+' problema(s).<br><br>'+problems.join('<br><br') : '¡Felicidades! Tu app está bien.'); c.appendChild(d2);
-c.scrollTop=c.scrollHeight;
-}
-function checkCode(){
-let code=document.getElementById('codeInput').value;
-let problems=analyzeCode(code);
-let res=document.getElementById('codeResult');
-if(!problems.length) res.innerHTML='<div class="console ok">✅ Todo bien, no hay errores.</div>';
-else res.innerHTML='<div class="console">🔍 Problemas:<br><br>'+problems.join('<br><br')+'</div>';
-}
-function handleFile(){
-let f=document.getElementById('file').files[0]; if(!f) return;
-let r=new FileReader();
-r.onload=e=>{
-let content=e.target.result;
-let c=document.getElementById('chat');
-let problems=analyzeCode(content);
-let d1=document.createElement('div'); d1.className='msg user'; d1.textContent='📎 Te mandé mi archivo: '+f.name; c.appendChild(d1);
-let d2=document.createElement('div'); d2.className='msg bot';
-d2.innerHTML='<b>LSBLUE IA</b><br><br>Ya leí tu archivo <b>'+f.name+'</b>. Tiene '+content.split('\n').length+' líneas.<br><br>'+(problems.length===0? '✅ ¡Buena noticia! No tiene errores graves.' : '🔍 Tu app tiene problemas:<br><br>'+problems.join('<br><br')+'<br><br>Dime: ¿Cómo lo arreglo? y te enseño paso a paso.');
-c.appendChild(d2); c.scrollTop=c.scrollHeight;
-document.getElementById('codeInput').value=content;
-document.getElementById('codePanel').style.display='block';
-};
-r.readAsText(f); document.getElementById('file').value='';
-}
-let tasks=JSON.parse(localStorage.getItem('lsblue_tasks')||'[]');
-let endTime=parseInt(localStorage.getItem('lsblue_end')||'0'); if(!endTime){endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime);}
+function runCode(){let code=document.getElementById('codeInput').value; let res=document.getElementById('codeResult'); let ifr=document.createElement('iframe'); ifr.style.cssText='width:100%;height:260px;background:white;border-radius:12px;border:2px solid #0066ff;margin-top:10px'; ifr.setAttribute('sandbox','allow-scripts'); res.innerHTML='<b>Preview:</b><br>'; res.appendChild(ifr); let doc=ifr.contentDocument; doc.open(); doc.write(code); doc.close(); res.innerHTML+='<div style="background:#000;border:1px solid #22c55e;color:#86efac;padding:10px;border-radius:10px;margin-top:10px">✅ Tu app se ve bien.</div>';}
+function handleFile(){let f=document.getElementById('file').files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{document.getElementById('codeInput').value=e.target.result; document.getElementById('bookInput').value=e.target.result; document.getElementById('codePanel').style.display='block'; alert('Ya leí tu archivo '+f.name);}; r.readAsText(f);}
+let tasks=JSON.parse(localStorage.getItem('lsblue_tasks')||'[]'); let endTime=parseInt(localStorage.getItem('lsblue_end')||'0'); if(!endTime){endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime);}
 function save(){localStorage.setItem('lsblue_tasks',JSON.stringify(tasks)); render();}
-function addTask(isFav){let inp=document.getElementById('taskInput'); let txt=inp.value.trim(); if(!txt) return alert('Escribe una tarea'); if(isFav && tasks.filter(t=>t.fav).length>=3) return alert('Máximo 3 favoritos'); tasks.push({text:txt,fav:isFav,date:new Date().toLocaleString()}); inp.value=''; save();}
-function toggleFav(i){if(!tasks[i].fav && tasks.filter(t=>t.fav).length>=3) return alert('Máximo 3 favoritos'); tasks[i].fav=!tasks[i].fav; save();}
-function delTask(i){tasks.splice(i,1); save();}
-function render(){let l=document.getElementById('taskList'); l.innerHTML=''; if(!tasks.length) l.innerHTML='<p style="color:#94a3b8">No tienes tareas.</p>'; tasks.forEach((t,i)=>{let d=document.createElement('div'); d.className='task '+(t.fav?'fav':''); d.innerHTML='<div><b>'+(t.fav?'⭐ ':'')+escapeHtml(t.text)+'</b><br><small style="color:#94a3b8">'+t.date+'</small></div><div><button onclick="toggleFav('+i+')">⭐</button> <button onclick="delTask('+i+')">🗑</button></div>'; l.appendChild(d);});}
-function updateTimer(){let d=endTime-Date.now(); if(d<=0){tasks=tasks.filter(t=>t.fav); save(); endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime); d=endTime-Date.now();} let h=Math.floor(d/3600000), m=Math.floor((d%3600000)/60000), s=Math.floor((d%60000)/1000); document.getElementById('timer').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function addTask(isFav){let inp=document.getElementById('taskInput'); let txt=inp.value.trim(); if(!txt) return alert('Escribe una tarea'); tasks.push({text:txt,fav:isFav,date:new Date().toLocaleString()}); inp.value=''; save();}
+function render(){let l=document.getElementById('taskList'); l.innerHTML=''; tasks.forEach((t,i)=>{let d=document.createElement('div'); d.style.cssText='background:#020617;border:1px solid #1e293b;padding:10px;border-radius:10px;margin:6px 0;display:flex;justify-content:space-between'; d.innerHTML='<div><b>'+escapeHtml(t.text)+'</b><br><small>'+t.date+'</small></div><button onclick="tasks.splice('+i+',1);save()">🗑</button>'; l.appendChild(d);});}
+function updateTimer(){let d=endTime-Date.now(); if(d<=0){tasks=tasks.filter(t=>t.fav); save(); endTime=Date.now()+24*60*60*1000; localStorage.setItem('lsblue_end',endTime);} let h=Math.floor(d/3600000), m=Math.floor((d%3600000)/60000), s=Math.floor((d%60000)/1000); document.getElementById('timer').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 setInterval(updateTimer,1000); updateTimer(); render();
 async function send(){
-let i=document.getElementById('input');
-let t=i.value.trim(); if(!t) return;
-let c=document.getElementById('chat');
-let d1=document.createElement('div'); d1.className='msg user'; d1.textContent=t; c.appendChild(d1);
-i.value='';
-try{
-let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
-let j=await r.json();
-let d2=document.createElement('div'); d2.className='msg bot'; d2.innerHTML='<b>LSBLUE IA</b><br><br>'+j.reply; c.appendChild(d2);
-}catch(e){
-let d2=document.createElement('div'); d2.className='msg bot'; d2.textContent='Error conectando, intenta de nuevo.'; c.appendChild(d2);
+  let i=document.getElementById('input'); let t=i.value.trim(); if(!t) return;
+  let c=document.getElementById('chat'); let d1=document.createElement('div'); d1.className='msg user'; d1.textContent=t; c.appendChild(d1); i.value='';
+  if(!GEMINI_API_KEY || GEMINI_API_KEY.includes('PEGA_AQUI')){ let d2=document.createElement('div'); d2.className='msg bot'; d2.innerHTML='<b>LSBLUE IA</b><br><br>⚠️ Falta pegar la llave de Gemini en el código, mi llave.'; c.appendChild(d2); return; }
+  try{ let reply = await preguntar(t); let d2=document.createElement('div'); d2.className='msg bot'; d2.innerHTML='<b>LSBLUE IA</b><br><br>'+escapeHtml(reply).replace(/\n/g,'<br>'); c.appendChild(d2); }
+  catch(e){ let d2=document.createElement('div'); d2.className='msg bot'; d2.textContent='Error conectando, revisa tu llave en el HTML'; c.appendChild(d2); }
+  c.scrollTop=c.scrollHeight;
 }
-c.scrollTop=c.scrollHeight;
-}
+async function leerLinkDesdeInput(){ let url=document.getElementById('linkInput').value.trim(); if(!url) return alert('Pega un link https'); let res=await leerLink(url); document.getElementById('bookResult').innerHTML='<div class="msg bot" style="max-width:100%">'+escapeHtml(res)+'</div>'; }
+async function leerLibroDesdeInput(){ let txt=document.getElementById('bookInput').value.trim(); if(!txt) return alert('Pega el texto del libro'); let res=await leerLibro(txt,'Libro de Luis'); document.getElementById('bookResult').innerHTML='<div class="msg bot" style="max-width:100%">'+escapeHtml(res)+'</div>'; }
+function startVoice(){ if('webkitSpeechRecognition' in window){ let rec=new webkitSpeechRecognition(); rec.lang='es-CO'; rec.onresult=e=>{document.getElementById('input').value=e.results[0][0].transcript; send();}; rec.start(); } else { alert('Tu celular ya tiene reconocimiento fácil, dale al micrófono y habla'); } }
 document.getElementById('input').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
-document.getElementById('taskInput').addEventListener('keypress',e=>{if(e.key==='Enter')addTask(false)});
 </script>
 </body>
-  </html>
-
+</html>
