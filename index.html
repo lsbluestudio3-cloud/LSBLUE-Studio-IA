@@ -90,7 +90,7 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 @media (max-width:360px){.fondos{grid-template-columns:1fr}.iconBtn{width:34px;min-width:34px;font-size:17px}}
 @media (prefers-reduced-motion:reduce){.petal{display:none}}
 #editor{position:fixed;top:75px;right:10px;background:#001a3a;border-radius:20px;padding:18px;width:min(250px,calc(100vw - 20px));display:none;z-index:60;text-align:center}
-#bloqueLogo{display:none !important}
+#bloqueLogo{display:block !important}
 .anonBox{background:rgba(255,255,255,.08);border:1px solid #555;border-radius:14px;padding:12px;margin:10px 0;text-align:center}
 .anonBox.activo{background:rgba(0,200,0,.15);border-color:#2ecc71}
 </style>
@@ -134,8 +134,8 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 <p style="font-size:11px;text-align:center;opacity:.8">🔵🟢 = Gratis ✅ &nbsp; 🔴🟣⚫ = Bloqueado 🔐</p>
 <p id="avisoColor" style="font-size:12px;color:#ffcc00;text-align:center">Misma foto, color Azul 🔵</p>
 <div id="bloqueLogo">
-<p style="margin-top:14px">🖼️ Tu Logo Nuevo</p>
-<button onclick="document.getElementById('inputLogo').click()" style="width:100%;padding:14px;border-radius:12px;border:1px dashed #00ccff;background:transparent;color:white;cursor:pointer;font-weight:bold;min-height:50px">📸 Subir Logo Nuevo</button>
+<p style="margin-top:14px">🖼️ Tu Logo Nuevo - Cambia el icono por una foto</p>
+<button onclick="document.getElementById('inputLogo').click()" style="width:100%;padding:14px;border-radius:12px;border:1px dashed #00ccff;background:transparent;color:white;cursor:pointer;font-weight:bold;min-height:50px">📸 Subir Logo Nuevo - Pon tu foto</button>
 <p id="nombreLogo" style="font-size:12px;text-align:center;opacity:.7;margin-top:6px">Logo actual: 💙 Azul</p>
 <div class="ajusteBox" id="ajusteBox" style="display:none">
 <p style="font-weight:bold">✂️ Ajustar con el dedo - Lento 👆🐢</p>
@@ -479,7 +479,7 @@ function cerrarSinGuardar(){
 }
 function restablecer(){colorTemp='azul'; fondoTemp='oscuro'; marcarCheck('azul'); marcarFondo('oscuro'); aplicarFondoVisual('oscuro'); actualizarAviso('azul'); actualizarAvisoFondo('oscuro')}
 
-// 🔥 NUEVO SEND - YA CONECTADO A TU API EN RENDER
+// 🔥 PUENTE A NEXUS - YA CONECTADO
 function send(){
   let inp=document.getElementById('inp');
   if(!inp.value.trim()) return;
@@ -492,9 +492,14 @@ function send(){
   let v=inp.value;
   inp.value='';
   chat.scrollTop=chat.scrollHeight;
-  fetch('https://nexus-c3-4620.onrender.com/?q=' + encodeURIComponent(v))
-    .then(res => res.text())
-    .then(respuesta => {
+  fetch("https://nexus-c3.onrender.com/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: v })
+  })
+    .then(res => res.json())
+    .then(data => {
+      let respuesta = data.reply || data.respuesta || data.text || "NEXUS no respondió, mi jefe.";
       let r=document.createElement('div');
       r.className='msg ia';
       r.textContent='LS IA: ' + respuesta;
@@ -522,5 +527,4 @@ try{
 }catch(e){}
 </script>
 </body>
-</html>
-
+  </html>
