@@ -58,15 +58,11 @@ body.fondo-negro .inputWrap{background:#000}
 .colors{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
 .color{width:50px;height:50px;min-width:50px;min-height:50px;border-radius:50%;cursor:pointer;border:3px solid transparent;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative}
 .color.sel{border-color:white;box-shadow:0 0 18px #fff;transform:scale(1.08)}
-.color.lock{opacity:.55}
-.color.lock::after{content:"🔐";position:absolute;bottom:-4px;right:-4px;font-size:16px;background:#000;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
 .fondos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .fondo{padding:16px 8px;border-radius:14px;text-align:center;cursor:pointer;border:2px solid rgba(255,255,255,.1);font-size:14px;min-height:60px;display:flex;align-items:center;justify-content:center}
 .fondo.sel{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.4)}
 .fondo-blanco-opt{background:#fff;color:#111;border-color:#ddd}
 .fondo-negro-opt{background:#000;color:#fff;border-color:#444}
-.fondo.lock{opacity:.55;position:relative}
-.fondo.lock::after{content:"🔐";position:absolute;top:6px;right:8px;font-size:16px}
 .btns{display:flex;gap:10px;margin-top:10px}
 .btns button{flex:1;padding:15px 8px;border-radius:14px;border:1px solid #0066ff;background:transparent;color:white;cursor:pointer;font-weight:bold;font-size:15px;min-height:50px}
 .btns .save{background:linear-gradient(135deg,#0066ff,#00ccff)!important;border:none!important;box-shadow:0 0 22px #0066ff}
@@ -123,15 +119,15 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 <button onclick="toggleAnon()" id="btnAnonCard" style="width:100%;padding:13px;border-radius:12px;border:1px solid #555;background:#111;color:white;font-weight:bold;cursor:pointer;min-height:48px">🔒 Activar Candado - Modo Anónimo</button>
 <p style="font-size:11px;opacity:.7;margin-top:8px">✅ No afecta tu navegador<br>✅ No daña la señal<br>✅ No borra tus datos<br>✅ Solo esconde tu nombre y protege tus datos</p>
 </div>
-<p>Solo Azul y Verde desbloqueados 🔵🟢</p>
+<p>Todos los colores desbloqueados ✅</p>
 <div class="colors">
-<div class="color lock" id="cRojo" style="background:#e60000" onclick="elegirColor('rojo')">🔴</div>
+<div class="color" id="cRojo" style="background:#e60000" onclick="elegirColor('rojo')">🔴</div>
 <div class="color sel" id="cAzul" style="background:#0066ff" onclick="elegirColor('azul')">✔️</div>
 <div class="color" id="cVerde" style="background:#00aa00" onclick="elegirColor('verde')">🟢</div>
-<div class="color lock" id="cMorado" style="background:#8a00ff" onclick="elegirColor('morado')">🟣</div>
-<div class="color lock" id="cNegro" style="background:#111;border:1px solid #555" onclick="elegirColor('negro')">⚫</div>
+<div class="color" id="cMorado" style="background:#8a00ff" onclick="elegirColor('morado')">🟣</div>
+<div class="color" id="cNegro" style="background:#111;border:1px solid #555" onclick="elegirColor('negro')">⚫</div>
 </div>
-<p style="font-size:11px;text-align:center;opacity:.8">🔵🟢 = Gratis ✅ &nbsp; 🔴🟣⚫ = Bloqueado 🔐</p>
+<p style="font-size:11px;text-align:center;opacity:.8">Todos Gratis ✅</p>
 <p id="avisoColor" style="font-size:12px;color:#ffcc00;text-align:center">Misma foto, color Azul 🔵</p>
 <div id="bloqueLogo">
 <p style="margin-top:14px">🖼️ Tu Logo Nuevo - Cambia el icono por una foto</p>
@@ -166,16 +162,16 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 </div>
 <button onclick="quitarLogo()" style="width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #555;background:transparent;color:#aaa;cursor:pointer;min-height:48px">🗑️ Quitar imagen - Volver a 💙</button>
 </div>
-<p style="margin-top:12px">Fondo del chat - Solo Blanco, Negrito y Oscuro</p>
+<p style="margin-top:12px">Fondo del chat - Todos desbloqueados</p>
 <div class="fondos">
 <div class="fondo fondo-blanco-opt" id="fBlanco" onclick="elegirFondo('blanco')">🤍 Blanco</div>
 <div class="fondo fondo-negro-opt" id="fNegrito" onclick="elegirFondo('negrito')">🖤 Negrito</div>
 <div class="fondo sel" id="fOscuro" onclick="elegirFondo('oscuro')">⬛ Oscuro</div>
-<div class="fondo lock" id="fPetalos" onclick="fondoBloqueado('Pétalos')">💙 Pétalos</div>
-<div class="fondo lock" id="fGrad" onclick="fondoBloqueado('Gradiente')">🔵 Gradiente</div>
-<div class="fondo lock" onclick="fondoBloqueado('Personalizado')">🖼️ Personalizado</div>
+<div class="fondo" id="fPetalos" onclick="elegirFondo('petalos')">💙 Pétalos</div>
+<div class="fondo" id="fGrad" onclick="elegirFondo('gradiente')">🔵 Gradiente</div>
+<div class="fondo" onclick="elegirFondo('personalizado')">🖼️ Personalizado</div>
 </div>
-<p style="font-size:11px;text-align:center;opacity:.8">🤍🖤⬛ = Gratis ✅ &nbsp; 💙🔵🖼️ = Bloqueado 🔐</p>
+<p style="font-size:11px;text-align:center;opacity:.8">Todos Gratis ✅</p>
 <p id="avisoFondo" style="font-size:12px;color:#ffcc00;text-align:center">Fondo actual: Oscuro ⬛</p>
 <div class="btns"><button onclick="restablecer()">Restablecer</button><button class="save" onclick="guardar()">💾 Guardar</button></div>
 <p id="msgSave" style="font-size:12px;margin-top:10px;text-align:center;color:#ffcc00"></p>
@@ -183,6 +179,8 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 </div></div>
 <div id="editor"><div style="display:flex;justify-content:space-between"><b>Editor LSBE</b><span style="cursor:pointer" onclick="document.getElementById('editor').style.display='none'">✕</span></div><div style="font-size:60px" id="robotIcon">🤖</div><button onclick="alert('Robot editado!')" style="padding:12px 20px;border-radius:12px;background:#0066ff;border:none;color:white">Editar Robot</button></div>
 <script>
+function colorBloqueado(){}
+function fondoBloqueado(){}
 function detectarDispositivo(){
   let w=window.innerWidth, h=window.innerHeight;
   let ua=navigator.userAgent||'';
@@ -274,9 +272,10 @@ const COLORES={
   morado:{user:'linear-gradient(135deg,#aa00ff,#5500aa)',ia:'rgba(60,0,90,.95)',btn:'#8a00ff',logo:'💜',petalo:'💜',petaloColor:'#aa00ff',robot:'💜',nombre:'Morado 💜',tint:'#8a00ff'},
   negro:{user:'linear-gradient(135deg,#444,#111)',ia:'rgba(30,30,30,.95)',btn:'#333',logo:'🖤',petalo:'🖤',petaloColor:'#888',robot:'🖤',nombre:'Negro 🖤',tint:'#000000'}
 };
-const FONDOS_NOMBRES={petalos:'Pétalos 💙',blanco:'Blanco 🤍',negrito:'Negrito 🖤',oscuro:'Oscuro ⬛',gradiente:'Gradiente 🔵'};
+const FONDOS_NOMBRES={petalos:'Pétalos 💙',blanco:'Blanco 🤍',negrito:'Negrito 🖤',oscuro:'Oscuro ⬛',gradiente:'Gradiente 🔵',personalizado:'Personalizado 🖼️'};
 function aplicarTint(tema, esPreview){
   let conf=COLORES[tema];
+  if(!conf) return;
   let tintId = esPreview ? 'vistaTint' : 'logoTint';
   let tint2Id = esPreview ? 'vistaTint2' : 'logoTint2';
   let tint=document.getElementById(tintId);
@@ -295,8 +294,8 @@ function crearPetalos(emoji,color){
 function clickGear(e){e.stopPropagation();let mini=document.getElementById('miniBar');let menu=document.getElementById('menuGear');document.getElementById('menuDots').style.display='none';dotsAbierto=false;if(gearAbierto){menu.style.display='none';mini.style.display='none';gearAbierto=false;return}gearAbierto=true;mini.style.display='block';setTimeout(()=>{if(gearAbierto){mini.style.display='none';menu.style.display='block'}},650)}
 function clickDots(e){e.stopPropagation();document.getElementById('menuGear').style.display='none';document.getElementById('miniBar').style.display='none';gearAbierto=false;let m=document.getElementById('menuDots');if(dotsAbierto){m.style.display='none';dotsAbierto=false}else{m.style.display='block';dotsAbierto=true}}
 function abrirPersonalizar(){colorTemp=colorGuardado; fondoTemp=fondoGuardado; marcarCheck(colorTemp); marcarFondo(fondoTemp); actualizarAnonUI(); document.getElementById('menuGear').style.display='none';document.getElementById('miniBar').style.display='none';gearAbierto=false; document.getElementById('personalizar').style.display='flex'; document.getElementById('msgSave').textContent='Guardado: '+colorGuardado.toUpperCase()+' '+COLORES[colorGuardado].logo; let nl=document.getElementById('nombreLogo'); if(nl) nl.textContent='Logo actual: '+logoNombre; if(logoImagen){let ab=document.getElementById('ajusteBox'); if(ab) ab.style.display='block'; let ip=document.getElementById('imgPreview'); if(ip) ip.src=logoImagen; actualizarVista();} actualizarAviso(colorGuardado); actualizarAvisoFondo(fondoGuardado);}
-function actualizarAviso(c){let el=document.getElementById('avisoColor'); if(el) el.textContent='Misma foto, color '+COLORES[c].nombre+' - Solo Azul y Verde';}
-function actualizarAvisoFondo(f){let el=document.getElementById('avisoFondo'); if(el) el.textContent='Fondo actual: '+FONDOS_NOMBRES[f];}
+function actualizarAviso(c){let el=document.getElementById('avisoColor'); if(el) el.textContent='Misma foto, color '+COLORES[c].nombre+' - Todos desbloqueados';}
+function actualizarAvisoFondo(f){let el=document.getElementById('avisoFondo'); if(el) el.textContent='Fondo actual: '+(FONDOS_NOMBRES[f]||f);}
 function marcarCheck(c){['cRojo','cAzul','cVerde','cMorado','cNegro'].forEach(id=>{let el=document.getElementById(id);el.classList.remove('sel');if(id==='cRojo')el.innerHTML='🔴';if(id==='cAzul')el.innerHTML='💙';if(id==='cVerde')el.innerHTML='🟢';if(id==='cMorado')el.innerHTML='🟣';if(id==='cNegro')el.innerHTML='⚫';});let map={rojo:'cRojo',azul:'cAzul',verde:'cVerde',morado:'cMorado',negro:'cNegro'};let sel=document.getElementById(map[c]);if(sel){sel.classList.add('sel');sel.innerHTML='✔️'}}
 function marcarFondo(f){document.querySelectorAll('.fondo').forEach(x=>x.classList.remove('sel'));let map={petalos:'fPetalos',blanco:'fBlanco',negrito:'fNegrito',oscuro:'fOscuro',gradiente:'fGrad'};let el=document.getElementById(map[f]); if(el) el.classList.add('sel');}
 function abrirEditor(){document.getElementById('menuDots').style.display='none';dotsAbierto=false;document.getElementById('editor').style.display='block'}
@@ -371,7 +370,7 @@ function subirLogo(event){
     document.getElementById('vistaBox').style.borderRadius='50%';
     document.getElementById('imgPreview').src=logoImagen;
     let ab=document.getElementById('ajusteBox'); if(ab) ab.style.display='block';
-    let nl=document.getElementById('nombreLogo'); if(nl) nl.textContent='Nuevo: '+file.name+' - Misma foto, Azul o Verde';
+    let nl=document.getElementById('nombreLogo'); if(nl) nl.textContent='Nuevo: '+file.name+' - Misma foto, color '+COLORES[colorGuardado].nombre;
     document.getElementById('inputLogo').value='';
     actualizarVista(); pintarLogo(); initDedo();
   };
@@ -424,14 +423,14 @@ function initDedo(){
   vista.addEventListener('wheel', function(e){ e.preventDefault(); if(e.deltaY<0) z+=pasoZoom[velocidad]; else z-=pasoZoom[velocidad]; z=Math.max(80, Math.min(300, z)); actualizarVista(); }, {passive:false});
 }
 function elegirColor(c){
-  if(c!=='azul' && c!=='verde'){ colorBloqueado(COLORES[c].nombre); return; }
   colorTemp=c; marcarCheck(c);
   let conf=COLORES[c];
   document.querySelector('.sendBtn').style.background=conf.btn;
   if(logoImagen){ document.getElementById('logo').style.background=conf.user; aplicarTint(c, false); aplicarTint(c, true); } else { document.getElementById('logoEmoji').textContent=conf.logo; document.getElementById('logo').style.background=conf.user; }
   actualizarAviso(c);
-  let m=document.getElementById('msgSave'); m.textContent='Probando: '+conf.nombre+' - Solo Azul y Verde 🔵🟢'; m.style.color='#ffcc00';
+  let m=document.getElementById('msgSave'); m.textContent='Probando: '+conf.nombre+' - Todos desbloqueados ✅'; m.style.color='#ffcc00';
   let t=document.getElementById('textoAjuste'); if(t) t.textContent='Zoom '+z+'% | Pos '+px+','+py+' | Girado '+rot+'° | Color: '+conf.nombre;
+  pintarLogo();
 }
 function aplicarColorGuardado(c){
   let conf=COLORES[c]; if(!conf) return;
@@ -449,11 +448,11 @@ function aplicarFondoVisual(f){
   if(f==='negrito'){ bg.innerHTML=''; bg.style.background='#000000'; body.classList.add('fondo-negro'); }
   if(f==='oscuro'){ bg.innerHTML=''; bg.style.background='#0a0a0a'; }
   if(f==='gradiente'){ bg.innerHTML=''; bg.style.background='linear-gradient('+COLORES[colorTemp].btn+',black)'; }
+  if(f==='personalizado'){ bg.innerHTML=''; bg.style.background='linear-gradient(135deg,#0066ff,#8a00ff)'; }
 }
 function elegirFondo(f){
-  if(f!=='blanco' && f!=='negrito' && f!=='oscuro'){ fondoBloqueado(FONDOS_NOMBRES[f]); return; }
   fondoTemp=f; marcarFondo(f); aplicarFondoVisual(f); actualizarAvisoFondo(f);
-  let m=document.getElementById('msgSave'); m.textContent='Probando fondo: '+FONDOS_NOMBRES[f]+' - Si no guardas, vuelve a '+FONDOS_NOMBRES[fondoGuardado]; m.style.color='#ffcc00';
+  let m=document.getElementById('msgSave'); m.textContent='Probando fondo: '+(FONDOS_NOMBRES[f]||f)+' - Si no guardas, vuelve a '+(FONDOS_NOMBRES[fondoGuardado]||fondoGuardado); m.style.color='#ffcc00';
 }
 function aplicarFondoGuardado(f){
   let oldTemp=colorTemp; colorTemp=colorGuardado;
@@ -461,14 +460,13 @@ function aplicarFondoGuardado(f){
   colorTemp=oldTemp;
 }
 function guardar(){
-  if(colorTemp!=='azul' && colorTemp!=='verde') colorTemp='azul';
   colorGuardado=colorTemp; fondoGuardado=fondoTemp;
   logoGuardado=logoImagen; zG=z; pxG=px; pyG=py; rotG=rot; formaG=forma;
   if(logoImagen) logoNombre='Misma foto, color '+COLORES[colorGuardado].nombre+' ✅';
   aplicarColorGuardado(colorGuardado); aplicarFondoGuardado(fondoGuardado); pintarLogo();
   try{localStorage.setItem('ls_logo_nuevo',logoImagen||''); localStorage.setItem('ls_logo_ajuste',JSON.stringify({z,px,py,rot,forma})); localStorage.setItem('ls_tema',colorGuardado); localStorage.setItem('ls_fondo',fondoGuardado);}catch(e){}
   let nl=document.getElementById('nombreLogo'); if(nl) nl.textContent='Logo actual: '+logoNombre;
-  let m=document.getElementById('msgSave'); m.textContent='✅ ¡Guardado! Solo Azul y Verde - Color '+COLORES[colorGuardado].nombre+' + Fondo '+FONDOS_NOMBRES[fondoGuardado]; m.style.color='#2ecc71';
+  let m=document.getElementById('msgSave'); m.textContent='✅ ¡Guardado! Color '+COLORES[colorGuardado].nombre+' + Fondo '+(FONDOS_NOMBRES[fondoGuardado]||fondoGuardado); m.style.color='#2ecc71';
   setTimeout(()=>{document.getElementById('personalizar').style.display='none'; pintarLogo();},900);
 }
 function cerrarSinGuardar(){
@@ -479,7 +477,7 @@ function cerrarSinGuardar(){
 }
 function restablecer(){colorTemp='azul'; fondoTemp='oscuro'; marcarCheck('azul'); marcarFondo('oscuro'); aplicarFondoVisual('oscuro'); actualizarAviso('azul'); actualizarAvisoFondo('oscuro')}
 
-// 🔥 PUENTE A NEXUS - YA CONECTADO
+// 🔥 PUENTE A NEXUS - NEXUS-C3 4620 - SE MANIFIESTA
 function send(){
   let inp=document.getElementById('inp');
   if(!inp.value.trim()) return;
@@ -492,17 +490,12 @@ function send(){
   let v=inp.value;
   inp.value='';
   chat.scrollTop=chat.scrollHeight;
-  fetch("https://nexus-c3.onrender.com/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: v })
-  })
-    .then(res => res.json())
-    .then(data => {
-      let respuesta = data.reply || data.respuesta || data.text || "NEXUS no respondió, mi jefe.";
+  fetch('https://nexus-c3-4620.onrender.com/?q=' + encodeURIComponent(v))
+    .then(res => res.text())
+    .then(respuesta => {
       let r=document.createElement('div');
       r.className='msg ia';
-      r.textContent='LS IA: ' + respuesta;
+      r.textContent='🔥 NEXUS: ' + respuesta;
       r.style.background=COLORES[colorGuardado].ia;
       if(fondoGuardado==='blanco'){ r.style.background='#e8e8e8'; r.style.color='#111'; }
       chat.appendChild(r);
@@ -522,9 +515,10 @@ detectarDispositivo();
 initDedo();
 try{
   let l=localStorage.getItem('ls_logo_nuevo'); if(l){logoImagen=l; logoGuardado=l; logoNombre='Misma foto, color '+COLORES[colorGuardado].nombre+' ✅'; let a=JSON.parse(localStorage.getItem('ls_logo_ajuste')||'{}'); z=a.z||100; px=a.px||0; py=a.py||0; rot=a.rot||0; forma=a.forma||'redonda'; zG=z; pxG=px; pyG=py; rotG=rot; formaG=forma; pintarLogo();}
-  let f=localStorage.getItem('ls_fondo'); if(f && (f==='blanco'||f==='negrito'||f==='oscuro')){ fondoGuardado=f; fondoTemp=f; aplicarFondoGuardado(f); marcarFondo(f); } else { aplicarFondoGuardado('oscuro'); }
+  let f=localStorage.getItem('ls_fondo'); if(f){ fondoGuardado=f; fondoTemp=f; aplicarFondoGuardado(f); marcarFondo(f); } else { aplicarFondoGuardado('oscuro'); }
+  let t=localStorage.getItem('ls_tema'); if(t && COLORES[t]){ colorGuardado=t; colorTemp=t; aplicarColorGuardado(t); marcarCheck(t); }
   let a=localStorage.getItem('ls_anon'); if(a==='1'){ anon=true; actualizarAnonUI(); }
 }catch(e){}
 </script>
 </body>
-  </html>
+</html>
