@@ -477,7 +477,7 @@ function cerrarSinGuardar(){
 }
 function restablecer(){colorTemp='azul'; fondoTemp='oscuro'; marcarCheck('azul'); marcarFondo('oscuro'); aplicarFondoVisual('oscuro'); actualizarAviso('azul'); actualizarAvisoFondo('oscuro')}
 
-// 🔥 PUENTE A NEXUS - NEXUS-C3 4620 - SE MANIFIESTA - CORREGIDO
+// 🔥 PUENTE A NEXUS - NEXUS-C3 4620 - SE MANIFIESTA - CORREGIDO - DISFRAZADO
 function send(){
   let inp=document.getElementById('inp');
   if(!inp.value.trim()) return;
@@ -500,7 +500,7 @@ function send(){
       let respuesta = data.respuesta;
       let r=document.createElement('div');
       r.className='msg ia';
-      r.textContent='🔥 NEXUS: ' + respuesta;
+      r.textContent='LS IA: ' + respuesta;
       r.style.background=COLORES[colorGuardado].ia;
       if(fondoGuardado==='blanco'){ r.style.background='#e8e8e8'; r.style.color='#111'; }
       chat.appendChild(r);
