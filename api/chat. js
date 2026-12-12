@@ -21,6 +21,7 @@
  let loQueMasDicen = { "Como vamos": 15, "Cachón": 20, "Calma": 10 };
  let contadorCachon = 0;
 
+
  // 1. CACHÓN NO TAN REPETIDO - 1 DE CADA 3
  function decirCachonControlado(texto) {
    contadorCachon++;
