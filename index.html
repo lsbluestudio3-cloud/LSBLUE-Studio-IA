@@ -111,7 +111,7 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 </header>
 <div class="mini" id="miniBar" onclick="abrirPersonalizar()">Personalizar chat ▼</div>
 <div class="menu" id="menuGear"><div onclick="abrirPersonalizar()">🎨 Personalizar chats</div><div onclick="toggleAnon()">🎭 Modo anónimo <span id="anonState"></span></div><div onclick="toggleAnon()">🔒 Modo Icono con Candado</div></div>
-<div class="menu" id="menuDots"><div onclick="accion('Perfil')">👤 Perfil</div><div onclick="abrirBiblioteca()">📚 Biblioteca</div><div onclick="accion('Historial')">🕒 Historial</div><div onclick="accion('Ajustes')">⚙️ Ajustes</div><div onclick="accion('Cerrar cuenta')">🚪 Cerrar cuenta</div><div onclick="abrirEditor()">💙 menú LS</div></div>
+<div class="menu" id="menuDots"><div onclick="accion('Perfil')">👤 Perfil</div><div onclick="abrirBiblioteca()">📚 Biblioteca</div><div onclick="accion('Historial')">🕒 Historial</div><div onclick="accion('Ajustes')">⚙️ Ajustes</div><div onclick="accion('Cerrar cuenta')">🚪 Cerrar cuenta</div><div onclick="abrirEditor()">🤖 menú de IA</div></div>
 <div id="chat"><div class="msg ia" id="msgBienvenida">Vaya, cachón, ¿qué necesitas, cachón? Soy LS IA, de Luis Fernández Alvarez Acosta.</div><div class="msg user">Quiero información sobre tus funciones</div></div>
 <div class="inputWrap"><div class="inputBar">
 <button class="iconBtn" onclick="alert('Micrófono 🎤')">🎤</button>
@@ -122,7 +122,8 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 <div id="biblioteca"><div class="bibCard" onclick="event.stopPropagation()">
 <h3>📚 Biblioteca <span style="float:right;cursor:pointer;padding:6px" onclick="cerrarBiblioteca()">✕</span></h3>
 <p style="font-size:13px;opacity:.8;margin-top:8px">Guarda tus enlaces aquí</p>
-<div class="enlaceRobot" onclick="window.open('https://editor-lsbe.vercel.app','_blank')"><div style="font-size:32px">💙</div><b>Editor LSBE - Disfruta LS</b><div style="font-size:12px;opacity:.9;margin-top:4px">🔗 https://editor-lsbe.vercel.app</div><div style="font-size:12px;margin-top:6px;background:rgba(255,255,255,.2);padding:8px;border-radius:10px">Toca aquí para abrir</div></div>
+<!-- ENLACE LSBE TRANSFORMADO EN ROBOTCITO LSBE -->
+<div class="enlaceRobot" onclick="window.open('https://editor-lsbe.vercel.app','_blank')"><div style="font-size:44px">🤖</div><b style="font-size:18px;letter-spacing:2px">LSBE</b><div style="font-size:12px;margin-top:6px;background:rgba(255,255,255,.2);padding:8px;border-radius:10px">Toca al robotcito LSBE</div></div>
 <div class="linkBox"><input id="inpEnlace" placeholder="🔗 Pegar enlace o dirección..." autocomplete="off"><button onclick="guardarEnlace()">Guardar</button></div>
 <button onclick="abrirEnlace()" style="width:100%;padding:13px;border-radius:12px;border:none;background:#00aa00;color:white;font-weight:bold;cursor:pointer">🌐 Abrir enlace</button>
 <div id="listaEnlaces"></div>
@@ -194,7 +195,7 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 <p id="msgSave" style="font-size:12px;margin-top:10px;text-align:center;color:#ffcc00"></p>
 <p id="infoDisp" style="font-size:11px;text-align:center;opacity:.5;margin-top:10px"></p>
 </div></div>
-<div id="editor"><div style="display:flex;justify-content:space-between"><b>LS</b><span style="cursor:pointer" onclick="document.getElementById('editor').style.display='none'">✕</span></div><div style="font-size:60px" id="robotIcon">💙</div><button onclick="alert('Listo!')" style="padding:12px 20px;border-radius:12px;background:#0066ff;border:none;color:white">Editar LS</button></div>
+<div id="editor"><div style="display:flex;justify-content:space-between"><b>Editor LSBE</b><span style="cursor:pointer" onclick="document.getElementById('editor').style.display='none'">✕</span></div><div style="font-size:60px" id="robotIcon">🤖</div><button onclick="alert('Robot editado!')" style="padding:12px 20px;border-radius:12px;background:#0066ff;border:none;color:white">Editar Robot</button></div>
 <script>
 function abrirBiblioteca(){document.getElementById('menuDots').style.display='none';dotsAbierto=false;document.getElementById('biblioteca').style.display='flex';mostrarEnlaces();}
 function cerrarBiblioteca(){document.getElementById('biblioteca').style.display='none';}
@@ -291,7 +292,7 @@ let pasoBoton={lento:3, normal:6, rapido:10};
 let pasoZoom={lento:5, normal:10, rapido:20};
 const COLORES={
   rojo:{user:'linear-gradient(135deg,#ff1a1a,#b30000)',ia:'rgba(90,0,0,.95)',btn:'#e60000',logo:'❤️',petalo:'❤️',petaloColor:'#ff2a2a',robot:'❤️',nombre:'Rojo ❤️',tint:'#ff0000'},
-  azul:{user:'linear-gradient(135deg,#0066ff,#0033aa)',ia:'rgba(0,40,90,.95)',btn:'#0066ff',logo:'💙',petalo:'💙',petaloColor:'#2a7bff',robot:'💙',nombre:'Azul 💙',tint:'#0066ff'},
+  azul:{user:'linear-gradient(135deg,#0066ff,#0033aa)',ia:'rgba(0,40,90,.95)',btn:'#0066ff',logo:'💙',petalo:'💙',petaloColor:'#2a7bff',robot:'🤖',nombre:'Azul 💙',tint:'#0066ff'},
   verde:{user:'linear-gradient(135deg,#00cc00,#006600)',ia:'rgba(0,60,0,.95)',btn:'#00aa00',logo:'💚',petalo:'🍃',petaloColor:'#00ff00',robot:'💚',nombre:'Verde 💚',tint:'#00aa00'},
   morado:{user:'linear-gradient(135deg,#aa00ff,#5500aa)',ia:'rgba(60,0,90,.95)',btn:'#8a00ff',logo:'💜',petalo:'💜',petaloColor:'#aa00ff',robot:'💜',nombre:'Morado 💜',tint:'#8a00ff'},
   negro:{user:'linear-gradient(135deg,#444,#111)',ia:'rgba(30,30,30,.95)',btn:'#333',logo:'🖤',petalo:'🖤',petaloColor:'#888',robot:'🖤',nombre:'Negro 🖤',tint:'#000000'}
