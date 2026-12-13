@@ -96,7 +96,7 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 .linkBox input::placeholder{color:#8aa0b8}
 .linkBox button{padding:13px 16px;border-radius:12px;border:none;background:#0066ff;color:white;font-weight:bold;cursor:pointer;white-space:nowrap}
 .enlaceItem{background:#000a1a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;word-break:break-all;cursor:pointer}
-.enlaceRobot{background:linear-gradient(135deg,#0066ff,#8a00ff);border:1px solid #00ccff;border-radius:14px;padding:14px;margin-top:10px;cursor:pointer;text-align:center}
+.enlaceRobot{background:linear-gradient(135deg,#0066ff,#8a00ff);border:1px solid #00ccff;border-radius:16px;padding:18px;margin-top:10px;cursor:pointer;text-align:center}
 </style>
 </head>
 <body>
@@ -122,8 +122,8 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 <div id="biblioteca"><div class="bibCard" onclick="event.stopPropagation()">
 <h3>📚 Biblioteca <span style="float:right;cursor:pointer;padding:6px" onclick="cerrarBiblioteca()">✕</span></h3>
 <p style="font-size:13px;opacity:.8;margin-top:8px">Guarda tus enlaces aquí</p>
-<!-- ENLACE LSBE TRANSFORMADO EN ROBOTCITO LSBE -->
-<div class="enlaceRobot" onclick="window.open('https://editor-lsbe.vercel.app','_blank')"><div style="font-size:44px">🤖</div><b style="font-size:18px;letter-spacing:2px">LSBE</b><div style="font-size:12px;margin-top:6px;background:rgba(255,255,255,.2);padding:8px;border-radius:10px">Toca al robotcito LSBE</div></div>
+<!-- SOLO ROBOT LSBE - SIN ENLACE LITERAL -->
+<div class="enlaceRobot" onclick="window.open('https://editor-lsbe.vercel.app','_blank')"><div style="font-size:64px;line-height:1">🤖</div><div style="font-size:20px;font-weight:bold;letter-spacing:3px;margin-top:6px">LSBE</div></div>
 <div class="linkBox"><input id="inpEnlace" placeholder="🔗 Pegar enlace o dirección..." autocomplete="off"><button onclick="guardarEnlace()">Guardar</button></div>
 <button onclick="abrirEnlace()" style="width:100%;padding:13px;border-radius:12px;border:none;background:#00aa00;color:white;font-weight:bold;cursor:pointer">🌐 Abrir enlace</button>
 <div id="listaEnlaces"></div>
