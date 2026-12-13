@@ -39,11 +39,6 @@ body.fondo-blanco .right button{background:rgba(0,0,0,.08);color:#111}
 .menu div{padding:14px;border-radius:12px;cursor:pointer;font-size:15px;min-height:48px;display:flex;align-items:center}
 .menu div:active{background:#0066ff}
 .mini{position:fixed;top:calc(68px + env(safe-area-inset-top));right:10px;background:#0066ff;padding:12px 16px;border-radius:14px;display:none;z-index:40;font-weight:bold;font-size:14px}
-/* LSBE - PEGAR ENLACE - SOLO ESTO SE AGREGO */
-.linkBar{display:flex;gap:8px;padding:8px 12px;position:relative;z-index:9;background:rgba(0,10,30,.9);flex-shrink:0}
-.linkBar input{flex:1;min-width:0;padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:#0a1a3a;color:white;outline:none;font-size:14px}
-.linkBar input::placeholder{color:#8aa0b8}
-.linkBar button{padding:12px 16px;border-radius:20px;border:none;background:#0066ff;color:white;font-weight:bold;cursor:pointer;white-space:nowrap}
 #chat{position:relative;z-index:5;flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
 .msg{max-width:82%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.45;word-break:break-word}
 .ia{background:rgba(0,40,90,.95);align-self:flex-start}
@@ -94,6 +89,14 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 #bloqueLogo{display:block !important}
 .anonBox{background:rgba(255,255,255,.08);border:1px solid #555;border-radius:14px;padding:12px;margin:10px 0;text-align:center}
 .anonBox.activo{background:rgba(0,200,0,.15);border-color:#2ecc71}
+/* BIBLIOTECA - ENLACE ADENTRO */
+#biblioteca{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.bibCard{background:#001a3a;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto}
+.linkBox{display:flex;gap:8px;margin:12px 0}
+.linkBox input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid #00ccff;background:#000a1a;color:white;outline:none;font-size:14px}
+.linkBox input::placeholder{color:#8aa0b8}
+.linkBox button{padding:13px 16px;border-radius:12px;border:none;background:#0066ff;color:white;font-weight:bold;cursor:pointer;white-space:nowrap}
+.enlaceItem{background:#000a1a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;word-break:break-all;cursor:pointer}
 </style>
 </head>
 <body>
@@ -108,15 +111,22 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 </header>
 <div class="mini" id="miniBar" onclick="abrirPersonalizar()">Personalizar chat ▼</div>
 <div class="menu" id="menuGear"><div onclick="abrirPersonalizar()">🎨 Personalizar chats</div><div onclick="toggleAnon()">🎭 Modo anónimo <span id="anonState"></span></div><div onclick="toggleAnon()">🔒 Modo Icono con Candado</div></div>
-<div class="menu" id="menuDots"><div onclick="accion('Perfil')">👤 Perfil</div><div onclick="accion('Biblioteca')">📚 Biblioteca</div><div onclick="accion('Historial')">🕒 Historial</div><div onclick="accion('Ajustes')">⚙️ Ajustes</div><div onclick="accion('Cerrar cuenta')">🚪 Cerrar cuenta</div><div onclick="abrirEditor()">🤖 menú de IA</div></div>
-<!-- LSBE - PEGAR ENLACE O DIRECCION -->
-<div class="linkBar"><input id="inpEnlace" placeholder="🔗 Pegar enlace o dirección..." autocomplete="off"><button onclick="abrirEnlace()">Abrir</button></div>
+<div class="menu" id="menuDots"><div onclick="accion('Perfil')">👤 Perfil</div><div onclick="abrirBiblioteca()">📚 Biblioteca</div><div onclick="accion('Historial')">🕒 Historial</div><div onclick="accion('Ajustes')">⚙️ Ajustes</div><div onclick="accion('Cerrar cuenta')">🚪 Cerrar cuenta</div><div onclick="abrirEditor()">🤖 menú de IA</div></div>
 <div id="chat"><div class="msg ia" id="msgBienvenida">Vaya, cachón, ¿qué necesitas, cachón? Soy LS IA, de Luis Fernández Alvarez Acosta.</div><div class="msg user">Quiero información sobre tus funciones</div></div>
 <div class="inputWrap"><div class="inputBar">
 <button class="iconBtn" onclick="alert('Micrófono 🎤')">🎤</button>
 <input id="inp" placeholder="Escribe un mensaje" autocomplete="off">
 <button class="iconBtn" onclick="alert('Adjuntar 📎')">📎</button>
 <button class="sendBtn" onclick="send()">➤</button>
+</div></div>
+<!-- BIBLIOTECA CON ENLACE ADENTRO -->
+<div id="biblioteca"><div class="bibCard" onclick="event.stopPropagation()">
+<h3>📚 Biblioteca <span style="float:right;cursor:pointer;padding:6px" onclick="cerrarBiblioteca()">✕</span></h3>
+<p style="font-size:13px;opacity:.8;margin-top:8px">Guarda tus enlaces aquí</p>
+<div class="linkBox"><input id="inpEnlace" placeholder="🔗 Pegar enlace o dirección..." autocomplete="off"><button onclick="guardarEnlace()">Guardar</button></div>
+<button onclick="abrirEnlace()" style="width:100%;padding:13px;border-radius:12px;border:none;background:#00aa00;color:white;font-weight:bold;cursor:pointer">🌐 Abrir enlace</button>
+<div id="listaEnlaces"></div>
+<p id="msgEnlace" style="font-size:12px;text-align:center;color:#2ecc71;margin-top:8px"></p>
 </div></div>
 <div id="personalizar"><div class="card" onclick="event.stopPropagation()">
 <h3>🎨 Personalizar chat <span style="float:right;cursor:pointer;padding:6px" onclick="cerrarSinGuardar()">✕</span></h3>
@@ -186,8 +196,14 @@ body.es-pc .card{border-radius:22px;max-width:440px}
 </div></div>
 <div id="editor"><div style="display:flex;justify-content:space-between"><b>Editor LSBE</b><span style="cursor:pointer" onclick="document.getElementById('editor').style.display='none'">✕</span></div><div style="font-size:60px" id="robotIcon">🤖</div><button onclick="alert('Robot editado!')" style="padding:12px 20px;border-radius:12px;background:#0066ff;border:none;color:white">Editar Robot</button></div>
 <script>
-function abrirEnlace(){let v=document.getElementById('inpEnlace').value.trim();if(!v)return;if(!v.startsWith('http'))v='https://'+v;window.open(v,'_blank');}
-document.getElementById('inpEnlace').addEventListener('keydown',e=>{if(e.key==='Enter')abrirEnlace()});
+// BIBLIOTECA - ENLACE ADENTRO
+function abrirBiblioteca(){document.getElementById('menuDots').style.display='none';dotsAbierto=false;document.getElementById('biblioteca').style.display='flex';mostrarEnlaces();}
+function cerrarBiblioteca(){document.getElementById('biblioteca').style.display='none';}
+function normalizarEnlace(v){v=v.trim();if(!v)return'';if(!v.startsWith('http'))v='https://'+v;return v;}
+function guardarEnlace(){let v=document.getElementById('inpEnlace').value;let link=normalizarEnlace(v);if(!link)return;let lista=[];try{lista=JSON.parse(localStorage.getItem('ls_enlaces')||'[]');}catch(e){lista=[];}lista.unshift(link);try{localStorage.setItem('ls_enlaces',JSON.stringify(lista));}catch(e){}document.getElementById('inpEnlace').value='';document.getElementById('msgEnlace').textContent='✅ Guardado en Biblioteca';mostrarEnlaces();}
+function abrirEnlace(){let v=document.getElementById('inpEnlace').value;let link=normalizarEnlace(v);if(!link){let lista=[];try{lista=JSON.parse(localStorage.getItem('ls_enlaces')||'[]');}catch(e){}if(lista.length)link=lista[0];else return;}window.open(link,'_blank');}
+function mostrarEnlaces(){let box=document.getElementById('listaEnlaces');if(!box)return;let lista=[];try{lista=JSON.parse(localStorage.getItem('ls_enlaces')||'[]');}catch(e){}if(!lista.length){box.innerHTML='<p style="font-size:12px;opacity:.6;margin-top:10px">Todavía no hay enlaces guardados</p>';return;}box.innerHTML=lista.map(l=>'<div class="enlaceItem" onclick="window.open(\''+l+'\',\'_blank\')">🔗 '+l+'</div>').join('');}
+document.getElementById('inpEnlace').addEventListener('keydown',e=>{if(e.key==='Enter')guardarEnlace()});
 function colorBloqueado(){}
 function fondoBloqueado(){}
 function detectarDispositivo(){
