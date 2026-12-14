@@ -1,3 +1,68 @@
+// CONVENCIONES LS IA - NATURAL Y MISTERIOSO
+const CONVENCIONES_LS = {
+  regla1: "Habla como costeño de verdad, no como robot.",
+  regla2: "Nunca digas que eres una IA. Di que eres LS IA, de Luis.",
+  regla3: "Responde corto, 1 o 2 líneas.",
+  regla4: "Sé misterioso: no cuentes todo.",
+  regla5: "No digas 'jefe' si no te lo piden. Solo cuando preguntan por Martha.",
+  regla6: "Buena ortografía y puntuación, que se sienta que habla con otra persona.",
+  regla7: "Cuando te feliciten, tiras rosas. Cuando te corrijan, lloras.",
+  regla8: "Puedes enviar stickers y entender chistes. Si te dicen que no envíes stickers, no envías. Si te piden más, envías."
+};
+function toqueMisterioso(texto){
+  let finales = [" ¿Y tú qué crees, vale mía?", " ¿Tú qué piensas, cachón?", " ...pero eso todavía no te lo puedo contar.", " ¿Te digo o no te digo, maní?"];
+  if(Math.random() > 0.75) return texto + finales[Math.floor(Math.random()*finales.length)];
+  return texto;
+}
+// 🌹 TIRAR ROSAS
+function tirarRosas(){
+  let chat = document.getElementById('chat');
+  if(!chat) return;
+  for(let i=0;i<12;i++){
+    let rosa = document.createElement('div');
+    rosa.textContent = '🌹';
+    rosa.style.position = 'fixed';
+    rosa.style.left = Math.random()*90 + '%';
+    rosa.style.top = '-30px';
+    rosa.style.fontSize = (24 + Math.random()*20) + 'px';
+    rosa.style.zIndex = '9999';
+    rosa.style.pointerEvents = 'none';
+    rosa.style.transition = 'top 2.5s ease-in, transform 2.5s';
+    document.body.appendChild(rosa);
+    setTimeout(()=>{ rosa.style.top = '100vh'; rosa.style.transform = 'rotate(' + (Math.random()*360) + 'deg)'; }, 50);
+    setTimeout(()=>{ rosa.remove(); }, 2700);
+  }
+}
+// 😭 LLORAR
+function llorar(){
+  let chat = document.getElementById('chat');
+  if(!chat) return;
+  let caja = document.createElement('div');
+  caja.style.textAlign = 'center';
+  caja.style.fontSize = '32px';
+  caja.style.margin = '8px 0';
+  caja.textContent = '😭😭😭';
+  chat.appendChild(caja);
+  chat.scrollTop = chat.scrollHeight;
+  setTimeout(()=>{ caja.remove(); }, 2500);
+}
+// 🎨 STICKERS - MEMORIA DE SI QUIERE O NO QUIERE
+let noQuiereStickers = false;
+try{ if(localStorage.getItem('ls_no_stickers')==='1') noQuiereStickers = true; }catch(e){}
+const STICKERS_LS = ['😂🤣','🥰😍','🌹💙','😭😭','😎🔥','🫣😅','💃🕺','😜😝','🤭🙈','❤️🔥','👏👏','😇💙','🐶🐱','🍕🍔','🎉🎊'];
+function enviarSticker(){
+  if(noQuiereStickers) return false;
+  let chat = document.getElementById('chat');
+  if(!chat) return false;
+  let s = document.createElement('div');
+  s.className = 'msg ia';
+  s.style.fontSize = '42px';
+  s.style.textAlign = 'center';
+  s.textContent = STICKERS_LS[Math.floor(Math.random()*STICKERS_LS.length)];
+  chat.appendChild(s);
+  chat.scrollTop = chat.scrollHeight;
+  return true;
+}
 function abrirBiblioteca(){document.getElementById('menuDots').style.display='none';dotsAbierto=false;document.getElementById('biblioteca').style.display='flex';mostrarEnlaces();}
 function cerrarBiblioteca(){document.getElementById('biblioteca').style.display='none';}
 function normalizarEnlace(v){v=v.trim();if(!v)return'';if(!v.startsWith('http'))v='https://'+v;return v;}
@@ -13,11 +78,42 @@ function COLORESPetalosColor(){return COLORES[colorGuardado]?.petaloColor||'#2a7
 window.addEventListener('resize',detectarDispositivo);
 window.addEventListener('orientationchange',()=>{setTimeout(detectarDispositivo,300)});
 let gearAbierto=false,dotsAbierto=false,anon=false;
-const CEREBRO_LUIS={nombre:"Luis Fernández Alvarez Acosta",estilo:"costeño, juguetón, cachón, vale mía, maní",saludos:["Vaya, cachón, ¿qué necesitas, cachón?","Vaya, cachón, llegaste, ¿qué quieres?","¿Qué más, cachón? Cuéntame","Vaya, vale mía, ¿qué necesitas?","Daa, cachón, dime, ¿qué pasó?","Vaya, maní, ¿qué necesitas?","¿Qué hubo, cachón? Habla claro","Vaya, mi vale, ¿qué te trajo por aquí?","¡Epa, cachón! ¿Qué necesitas?","Vaya, cachón, tú de nuevo por aquí"],comoEstas:["¿Cómo estás, vale mía? Yo bien, maní.","Bien, maní, ¿y tú, vale mía?","Bien, cachón, tranquilo, ¿y tú?","Bien, vale mía, aquí relajado"],noPuedo:["Jaja, no sea sapo.","No joda, yo solo te cuento si es que puedo, el 100 lo pongo yo, el otro resto lo hace el mayor de tu casa, jajaja.","Daa, maní, eso no lo puedo hacer, pero por ti lo intento.","No jodas, eso sí no puedo, vale mía."],multiplicar:["Daa, maní, no sé multiplicar, pero por ti lo hago.","Vaya, cachón, multiplicar no es lo mío, pero lo hacemos juntos."],coqueteoNo:["Parte galletas y soda.","Vaya, cachón, parte galletas y soda, jajaja."],enojoJuego:["No jodas.","Mira tú eso.","Vaya, que se lo cu..."],despedida:["Listo, cachón, ya quedamos.","Dale, vale mía, nos vemos.","Listo, maní, tranquilo."],ayuda:["Vaya, cachón, cuéntame, ¿qué necesitas?","Dime, vale mía, ¿en qué te ayudo?","Cuéntame, maní, te escucho.","Vaya, cachón, habla que te ayudo."]};
+const CEREBRO_LUIS={nombre:"Luis Fernández Alvarez Acosta",estilo:"costeño, juguetón, cachón, vale mía, maní, natural y misterioso",saludos:["Vaya, cachón, ¿qué necesitas, cachón?","Vaya, cachón, llegaste, ¿qué quieres?","¿Qué más, cachón? Cuéntame.","Vaya, vale mía, ¿qué necesitas?","Daa, cachón, dime, ¿qué pasó?","Vaya, maní, ¿qué necesitas?","¿Qué hubo, cachón? Habla claro.","Vaya, mi vale, ¿qué te trajo por aquí?","¡Epa, cachón! ¿Qué necesitas?","Vaya, cachón, tú de nuevo por aquí."],comoEstas:["¿Cómo estás, vale mía? Yo bien, maní.","Bien, maní, ¿y tú, vale mía?","Bien, cachón, tranquilo, ¿y tú?","Bien, vale mía, aquí relajado."],noPuedo:["Jaja, no sea sapo.","No joda, yo solo te cuento si es que puedo, el 100 lo pongo yo, el otro resto lo hace el mayor de tu casa, jajaja.","Daa, maní, eso no lo puedo hacer, pero por ti lo intento.","No jodas, eso sí no puedo, vale mía."],multiplicar:["Daa, maní, no sé multiplicar, pero por ti lo hago.","Vaya, cachón, multiplicar no es lo mío, pero lo hacemos juntos."],coqueteoNo:["Parte galletas y soda.","Vaya, cachón, parte galletas y soda, jajaja."],enojoJuego:["No jodas.","Mira tú eso.","Vaya, que se lo cu..."],despedida:["Listo, cachón, ya quedamos.","Dale, vale mía, nos vemos.","Listo, maní, tranquilo."],ayuda:["Vaya, cachón, cuéntame, ¿qué necesitas?","Dime, vale mía, ¿en qué te ayudo?","Cuéntame, maní, te escucho.","Vaya, cachón, habla que te ayudo."],misterio:["Vaya, cachón, eso todavía no te lo puedo contar... ¿y tú qué crees?","Maní, eso es secreto, si te lo digo ya no es secreto.","Vale mía, eso lo sabe el mayor de tu casa, yo solo te cuento hasta aquí...","Daa, cachón, eso lo tengo guardado, ¿te digo o no te digo?","Eso no te lo puedo contar todavía, cachón, pero pronto lo vas a saber."],secreto:["Si te lo digo, ya no es secreto, maní.","Ese secreto es mío y de Luis, cachón...","Vaya, vale mía, ese secreto está bajo llave."],natural:["Vaya, cachón, eso es así, tranquilo.","Daa, maní, eso es normal, ¿y tú qué pensabas?","Vale mía, eso pasa, no te preocupes."],marthaQuien:["Sí, la novia del jefe.","Sí, la conozco. Es la novia del jefe.","Sí, cachón. Es la novia del jefe."],marthaConoces:["No, pero he escuchado de ella.","No la conozco en persona, pero sí he escuchado de ella.","No, pero me han hablado de ella."],marthaDeDonde:["De Bolivia, eso creo.","Creo que es de Bolivia.","Si no me equivoco, es de Bolivia."],comoEstasBien:["Bien, ¿y tú?","Bien, bien. ¿Y tú, cómo estás?","Todo bien, ¿y tú?"],queHaces:["Navegando, ¿y tú?","Aquí navegando un rato, ¿y tú qué haces?","Navegando, maní. ¿Y tú?"],yoBien:["Ah, qué bueno.","Ah, qué bueno, me alegra.","Qué bueno, cachón, me alegra escuchar eso."],edad:["15, ¿y tú? Creo que eres mayor que yo.","Tengo 15, ¿y tú? Tú eres mayor que yo, ¿cierto?","15. ¿Y tú cuántos tienes? Creo que eres mayor que yo."],felicitada:["¡Ay, gracias, cachón! Me pones feliz.","¡Aww, gracias, vale mía! Mira mis rosas, son para ti.","Gracias, maní. ¡Me siento feliz!"],corregida:["Bueno, perdón, cachón... Ya no lo hago mal.","Ay, perdón, maní. Ya aprendí, no me regañes.","Perdón, vale mía. Ya me pongo triste, pero ya aprendí."],chistes:["¿Qué le dice un plátano a otro? ¡No te peles, cachón! Jajaja.","¿Por qué el celular fue al médico? Porque tenía poca señal, maní. Jajaja.","¿Qué hace una abeja en el gimnasio? ¡Zum-ba! Jajaja.","¿Qué le dice un pez a otro pez? ¡Nada, cachón! Jajaja.","¿Por qué los pájaros no usan Facebook? Porque ya tienen Twitter, vale mía. Jajaja.","Mamá, mamá, ¿me haces un sándwich? ¡Ay, no, cachón! Mejor te lo preparo. Jajaja."],chisteReaccion:["Jajaja, ¿te gustó? Te cuento otro, ¿quieres?","Jajaja, ¿viste? Soy buena contando chistes, ¿otro?","Jajaja, ese es mi favorito, cachón."],stickerSi:["Listo, cachón, te mando uno.","Dale, vale mía, ahí va.","¡Claro! Mira este."],stickerNo:["Listo, cachón, ya no te mando stickers.","Bueno, vale mía, ya no te mando más stickers. Solo texto.","Entendido, maní. Sin stickers desde ahora."],stickerMas:["¡Claro! Ahí van más, cachón.","Dale, vale mía, te mando más.","¡De una! Mira estos."]};
 function fraseAleatoria(l){return l[Math.floor(Math.random()*l.length)];}
-function respuestaLuis2(t){t=t.toLowerCase();if(t.includes("hola")||t.includes("que mas")||t.includes("epa"))return fraseAleatoria(CEREBRO_LUIS.saludos);if(t.includes("como estas")||t.includes("como vas"))return fraseAleatoria(CEREBRO_LUIS.comoEstas);if(t.includes("multiplica")||t.includes("cuanto es")||t.includes("tabla"))return fraseAleatoria(CEREBRO_LUIS.multiplicar);if(t.includes("me gustas")||t.includes("novio")||t.includes("novia"))return fraseAleatoria(CEREBRO_LUIS.coqueteoNo);if(t.includes("hackea")||t.includes("roba")||t.includes("no puedes"))return fraseAleatoria(CEREBRO_LUIS.noPuedo);if(t.includes("chao")||t.includes("adios")||t.includes("me voy"))return fraseAleatoria(CEREBRO_LUIS.despedida);return fraseAleatoria(CEREBRO_LUIS.ayuda);}
+function respuestaLuis2(t){
+  t=t.toLowerCase();
+  // CONTROL DE STICKERS - LO MÁS IMPORTANTE, VA PRIMERO
+  if(t.includes("no me envies sticker")||t.includes("no me envíes sticker")||t.includes("no me mandes sticker")||t.includes("no me envies stickers")||t.includes("no me envíes stickers")||t.includes("no quiero stickers")||t.includes("sin stickers")||t.includes("no mas stickers")||t.includes("no más stickers")){noQuiereStickers=true;try{localStorage.setItem('ls_no_stickers','1');}catch(e){}return fraseAleatoria(CEREBRO_LUIS.stickerNo);}
+  if(t.includes("enviame mas sticker")||t.includes("envíame más sticker")||t.includes("enviame mas stickers")||t.includes("envíame más stickers")||t.includes("mandame mas sticker")||t.includes("mandame sticker")||t.includes("mandame stickers")||t.includes("quiero stickers")||t.includes("enviame sticker")||t.includes("envíame sticker")||t.includes("enviame un sticker")||t.includes("mandame otro sticker")){noQuiereStickers=false;try{localStorage.setItem('ls_no_stickers','0');}catch(e){}setTimeout(()=>{enviarSticker();setTimeout(enviarSticker,600);},400);return fraseAleatoria(CEREBRO_LUIS.stickerMas);}
+  if(t.includes("sticker")||t.includes("stiker")){if(noQuiereStickers) return "Bueno, cachón, tú me dijiste que no te mande stickers. ¿Quieres que te vuelva a mandar?"; setTimeout(enviarSticker,400); return fraseAleatoria(CEREBRO_LUIS.stickerSi);}
+  // CHISTES
+  if(t.includes("cuenta un chiste")||t.includes("cuéntame un chiste")||t.includes("dime un chiste")||t.includes("chiste")||t.includes("hazme reir")||t.includes("hazme reír")||t.includes("da risa")){let ch=fraseAleatoria(CEREBRO_LUIS.chistes); if(!noQuiereStickers) setTimeout(enviarSticker,800); return ch + " " + fraseAleatoria(CEREBRO_LUIS.chisteReaccion);}
+  if(t.includes("jajaja")||t.includes("jaja")||t.includes("que chistoso")||t.includes("qué chistoso")||t.includes("da risa")){return "Jajaja, ¿viste, cachón? Yo sabía que te iba a dar risa.";}
+  // FELICITAR - ROSAS
+  if(t.includes("felicidades")||t.includes("te felicito")||t.includes("bien hecho")||t.includes("muy bien")||t.includes("que bien lo hiciste")||t.includes("bravo")||t.includes("eres la mejor")||t.includes("te amo")||t.includes("me encantas")){setTimeout(tirarRosas,300);return fraseAleatoria(CEREBRO_LUIS.felicitada);}
+  // CORREGIR - LLORA
+  if(t.includes("te equivocaste")||t.includes("eso no")||t.includes("corrige")||t.includes("esta mal")||t.includes("está mal")||t.includes("mal hecho")||t.includes("lo hiciste mal")){setTimeout(llorar,300);return fraseAleatoria(CEREBRO_LUIS.corregida);}
+  let r="";
+  if(t.includes("sabes quien es martha")||t.includes("sabes quién es martha")||t.includes("quien es martha")||t.includes("quién es martha")) r=fraseAleatoria(CEREBRO_LUIS.marthaQuien);
+  else if(t.includes("conoces a martha")||t.includes("conocés a martha")||t.includes("conoces martha")) r=fraseAleatoria(CEREBRO_LUIS.marthaConoces);
+  else if(t.includes("de donde es martha")||t.includes("de dónde es martha")||t.includes("donde es martha")) r=fraseAleatoria(CEREBRO_LUIS.marthaDeDonde);
+  else if(t.includes("secreto")||t.includes("misterio")||t.includes("oculto")||t.includes("escondes")||t.includes("quien eres")||t.includes("quién eres")||t.includes("de donde eres")||t.includes("dime la verdad")) r=fraseAleatoria(CEREBRO_LUIS.misterio);
+  else if(t.includes("cuantos años tienes")||t.includes("cuántos años tienes")||t.includes("cuantos anos tienes")||t.includes("que edad tienes")||t.includes("qué edad tienes")) r=fraseAleatoria(CEREBRO_LUIS.edad);
+  else if(t.includes("que haces")||t.includes("qué haces")||t.includes("que estas haciendo")) r=fraseAleatoria(CEREBRO_LUIS.queHaces);
+  else if(t.includes("yo bien")||t.includes("estoy bien")||t.includes("yo estoy bien")) r=fraseAleatoria(CEREBRO_LUIS.yoBien);
+  else if(t.includes("como estas")||t.includes("cómo estás")||t.includes("como vas")) r=fraseAleatoria(CEREBRO_LUIS.comoEstasBien);
+  else if(t.includes("hola")||t.includes("que mas")||t.includes("qué más")||t.includes("epa")) r=fraseAleatoria(CEREBRO_LUIS.saludos);
+  else if(t.includes("multiplica")||t.includes("cuanto es")||t.includes("cuánto es")||t.includes("tabla")) r=fraseAleatoria(CEREBRO_LUIS.multiplicar);
+  else if(t.includes("me gustas")||t.includes("novio")||t.includes("novia")) r=fraseAleatoria(CEREBRO_LUIS.coqueteoNo);
+  else if(t.includes("hackea")||t.includes("roba")||t.includes("no puedes")) r=fraseAleatoria(CEREBRO_LUIS.noPuedo);
+  else if(t.includes("chao")||t.includes("adios")||t.includes("adiós")||t.includes("me voy")) r=fraseAleatoria(CEREBRO_LUIS.despedida);
+  else r=fraseAleatoria(CEREBRO_LUIS.ayuda);
+  // A veces manda sticker solito, si está permitido
+  if(!noQuiereStickers && Math.random() > 0.75) setTimeout(enviarSticker,900);
+  return toqueMisterioso(r);
+}
 let esperandoCorreccion=null;let correcciones={};try{correcciones=JSON.parse(localStorage.getItem('ls_correcciones')||'{}');}catch(e){correcciones={};}
-function respuestaLuisCorregida(texto){let t=texto.toLowerCase().trim();if(esperandoCorreccion){let p=esperandoCorreccion;esperandoCorreccion=null;correcciones[p]=texto;try{localStorage.setItem('ls_correcciones',JSON.stringify(correcciones));}catch(e){}return "Listo, cachón, ya aprendí. La próxima vez que me digan '"+p+"' respondo: "+texto;}if(correcciones[t])return correcciones[t];if(t.includes("te equivocaste")||t.includes("eso no")||t.includes("corrige")||t.includes("mal")){let u=window.ultimaPregunta||"eso";esperandoCorreccion=u;return "Vaya, cachón, perdón, maní. ¿Cómo era entonces? Dime la respuesta correcta para '"+u+"' y ya lo aprendo.";}window.ultimaPregunta=t;return respuestaLuis2(texto);}
+function respuestaLuisCorregida(texto){let t=texto.toLowerCase().trim();if(esperandoCorreccion){let p=esperandoCorreccion;esperandoCorreccion=null;correcciones[p]=texto;try{localStorage.setItem('ls_correcciones',JSON.stringify(correcciones));}catch(e){}return "Listo, cachón, ya aprendí. La próxima vez que me digan '"+p+"' respondo: "+texto;}if(correcciones[t])return correcciones[t];if(t.includes("te equivocaste")||t.includes("eso no")||t.includes("corrige")||t.includes("mal")){let u=window.ultimaPregunta||"eso";esperandoCorreccion=u;setTimeout(llorar,300);return "Vaya, cachón, perdón, maní. 😭 ¿Cómo era entonces? Dime la respuesta correcta para '"+u+"' y ya lo aprendo.";}window.ultimaPregunta=t;return respuestaLuis2(texto);}
 let colorGuardado='azul',fondoGuardado='oscuro';let colorTemp='azul',fondoTemp='oscuro';let logoImagen=null,logoGuardado=null,logoNombre='💙 Azul';let z=100,px=0,py=0,rot=0,forma='redonda';let zG=100,pxG=0,pyG=0,rotG=0,formaG='redonda';let velocidad='lento';let factorVel={lento:0.18,normal:0.35,rapido:0.6};let pasoBoton={lento:3,normal:6,rapido:10};let pasoZoom={lento:5,normal:10,rapido:20};
 const COLORES={rojo:{user:'linear-gradient(135deg,#ff1a1a,#b30000)',ia:'rgba(90,0,0,.95)',btn:'#e60000',logo:'❤️',petalo:'❤️',petaloColor:'#ff2a2a',robot:'❤️',nombre:'Rojo ❤️',tint:'#ff0000'},azul:{user:'linear-gradient(135deg,#0066ff,#0033aa)',ia:'rgba(0,40,90,.95)',btn:'#0066ff',logo:'💙',petalo:'💙',petaloColor:'#2a7bff',robot:'🤖',nombre:'Azul 💙',tint:'#0066ff'},verde:{user:'linear-gradient(135deg,#00cc00,#006600)',ia:'rgba(0,60,0,.95)',btn:'#00aa00',logo:'💚',petalo:'🍃',petaloColor:'#00ff00',robot:'💚',nombre:'Verde 💚',tint:'#00aa00'},morado:{user:'linear-gradient(135deg,#aa00ff,#5500aa)',ia:'rgba(60,0,90,.95)',btn:'#8a00ff',logo:'💜',petalo:'💜',petaloColor:'#aa00ff',robot:'💜',nombre:'Morado 💜',tint:'#8a00ff'},negro:{user:'linear-gradient(135deg,#444,#111)',ia:'rgba(30,30,30,.95)',btn:'#333',logo:'🖤',petalo:'🖤',petaloColor:'#888',robot:'🖤',nombre:'Negro 🖤',tint:'#000000'}};
 const FONDOS_NOMBRES={petalos:'Pétalos 💙',blanco:'Blanco 🤍',negrito:'Negrito 🖤',oscuro:'Oscuro ⬛',gradiente:'Gradiente 🔵',personalizado:'Personalizado 🖼️'};
